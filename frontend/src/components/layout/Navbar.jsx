@@ -4,6 +4,8 @@ import { Menu, X, ChevronDown, Sun, Moon, Search } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import './Navbar.css';
 
+const MARKETPLACE_URL = 'https://market.lpres.kw.gov.ng/';
+
 const NAV = [
   { label: 'Home', href: '/' },
   {
@@ -38,6 +40,7 @@ const NAV = [
       { label: 'Subscribe', href: '/newsletter#subscribe' },
     ],
   },
+  { label: 'Contact', href: '/contact' },
 ];
 
 function DropdownMenu({ items, onClose }) {
@@ -151,7 +154,7 @@ export default function Navbar() {
             <Search size={15} />
             <kbd className="navbar__search-kbd">⌘K</kbd>
           </button>
-          <Link to="/contact#contact-form" className="navbar__contact-chip">Contact</Link>
+          <a href={MARKETPLACE_URL} className="navbar__market-chip">Marketplace</a>
           <Link to="/gdss" className="btn-gdss">GDSS Portal</Link>
         </div>
 
@@ -189,14 +192,13 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-            <Link
-              to="/contact#contact-form"
-              className="navbar__contact-chip"
-              style={{ marginTop: 20, width: '100%', justifyContent: 'center', display: 'flex' }}
-              onClick={() => setOpen(false)}
+            <a
+              href={MARKETPLACE_URL}
+              className="navbar__market-chip"
+              style={{ marginTop: 20, width: '100%', justifyContent: 'center' }}
             >
-              Contact
-            </Link>
+              Marketplace
+            </a>
             <Link
               to="/gdss"
               className="btn-gdss"
