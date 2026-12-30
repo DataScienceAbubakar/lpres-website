@@ -24,6 +24,7 @@ import NewsForm from './pages/admin/NewsForm';
 import GalleryManager from './pages/admin/GalleryManager';
 import ProjectsManager from './pages/admin/ProjectsManager';
 import SubscribersManager from './pages/admin/SubscribersManager';
+import ChangePassword from './pages/admin/ChangePassword';
 import SearchModal from './components/ui/SearchModal';
 import ChatBot from './components/ui/ChatBot';
 
@@ -123,6 +124,7 @@ export default function App() {
           <Route path="/admin/news/:id/edit" element={<AdminRoute><NewsForm /></AdminRoute>} />
           <Route path="/admin/gallery"   element={<AdminRoute><GalleryManager /></AdminRoute>} />
           <Route path="/admin/projects"  element={<AdminRoute><ProjectsManager /></AdminRoute>} />
+          <Route path="/admin/password" element={<AdminRoute><ChangePassword /></AdminRoute>} />
           <Route path="/admin/subscribers" element={<AdminRoute><SubscribersManager /></AdminRoute>} />
           <Route path="/admin"             element={<Navigate to="/admin/dashboard" replace />} />
 

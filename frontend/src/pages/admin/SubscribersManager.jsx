@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Download, Trash2, ArrowLeft, Mail } from 'lucide-react';
+import { Download, Trash2, Mail } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { newsletterAPI } from '../../api/client';
+import AdminSidebar from '../../components/admin/AdminSidebar';
 import './Admin.css';
 
 // Quote every cell, and stop spreadsheets from running cells as formulas.
@@ -57,12 +57,10 @@ export default function SubscribersManager() {
 
   return (
     <div className="admin-layout">
-      <main className="admin-main" style={{ marginLeft: 0 }}>
+      <AdminSidebar />
+      <main className="admin-main">
         <div className="admin-main__header">
           <div>
-            <Link to="/admin/dashboard" style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
-              <ArrowLeft size={14} /> Dashboard
-            </Link>
             <h1 className="admin-main__title">Newsletter Subscribers</h1>
             <p className="admin-main__sub">{active.length} active, {subs.length - active.length} unsubscribed</p>
           </div>

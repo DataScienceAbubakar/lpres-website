@@ -1,12 +1,8 @@
 import { useEffect, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
 import { projectsAPI } from '../../api/client';
-import {
-  Plus, Trash2, Eye, EyeOff, Edit2, LogOut, X, Upload,
-  LayoutDashboard, Newspaper, FolderOpen, Briefcase, MapPin, Images,
-} from 'lucide-react';
+import { Plus, Trash2, Eye, EyeOff, Edit2, X, Upload, Briefcase, MapPin, Images } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AdminSidebar from '../../components/admin/AdminSidebar';
 import './Admin.css';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
@@ -262,7 +258,6 @@ function ProjectForm({ project, onClose, onSaved }) {
 }
 
 export default function ProjectsManager() {
-  const { admin, logout } = useAuth();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null);
@@ -295,29 +290,7 @@ export default function ProjectsManager() {
 
   return (
     <div className="admin-layout">
-      <aside className="admin-sidebar">
-        <div className="admin-sidebar__brand">
-          <span>🌿</span>
-          <div>
-            <div className="admin-sidebar__brand-name">LPRES CMS</div>
-            <div className="admin-sidebar__brand-sub">Admin Portal</div>
-          </div>
-        </div>
-        <nav className="admin-sidebar__nav">
-          <Link to="/admin/dashboard" className="admin-sidebar__nav-item"><LayoutDashboard size={18} /> Dashboard</Link>
-          <Link to="/admin/gallery" className="admin-sidebar__nav-item"><FolderOpen size={18} /> Gallery</Link>
-          <Link to="/admin/projects" className="admin-sidebar__nav-item active"><Briefcase size={18} /> Projects</Link>
-          <Link to="/admin/news/new" className="admin-sidebar__nav-item"><Newspaper size={18} /> New Article</Link>
-        </nav>
-        <div className="admin-sidebar__user">
-          <div className="admin-sidebar__avatar">{admin?.username?.[0]?.toUpperCase()}</div>
-          <div>
-            <div className="admin-sidebar__uname">{admin?.username}</div>
-            <div className="admin-sidebar__uemail">{admin?.email}</div>
-          </div>
-          <button className="admin-sidebar__logout" onClick={() => { logout(); }} title="Sign out"><LogOut size={16} /></button>
-        </div>
-      </aside>
+      <AdminSidebar />
 
       <main className="admin-main">
         <div className="admin-main__header">

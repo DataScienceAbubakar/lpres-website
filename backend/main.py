@@ -24,18 +24,11 @@ models.Base.metadata.create_all(bind=engine)
 
 
 def run_migrations():
-    from sqlalchemy import text
-    db = SessionLocal()
-    try:
-        result = db.execute(text("PRAGMA table_info(projects)"))
-        col_names = [row[1] for row in result.fetchall()]
-        if "images" not in col_names:
-            db.execute(text("ALTER TABLE projects ADD COLUMN images TEXT DEFAULT '[]'"))
-            db.commit()
-    except Exception:
-        pass
-    finally:
-        db.close()
+    from sqlalchemy import inspect, text
+    col_names = [col["name"] for col in inspect(engine).get_columns("projects")]
+    if "images" not in col_names:
+        with engine.begin() as conn:
+            conn.execute(text("ALTER TABLE projects ADD COLUMN images JSON DEFAULT '[]'"))
 
 
 run_migrations()

@@ -6,21 +6,79 @@
 
 .admin-login {
   min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
   background: linear-gradient(135deg, #050e1a 0%, #0a1628 60%, #071a0c 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
 }
+
+.admin-login__visual {
+  display: flex;
+  align-items: flex-end;
+  padding: 56px;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(5,14,10,0.25) 0%, rgba(5,14,10,0.92) 78%),
+    url('/hero-bg.jpg') center / cover no-repeat;
+}
+.admin-login__visual-content { max-width: 560px; }
+.admin-login__pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--gold-border);
+  background: rgba(0,0,0,0.4);
+  color: var(--gold-light);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.admin-login__visual h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 900; line-height: 1.15; margin: 16px 0 12px; }
+.admin-login__visual p { color: rgba(255,255,255,0.75); }
+.admin-login__stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.admin-login__stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(8px);
+}
+.admin-login__stats svg { color: var(--gold-light); }
+.admin-login__stats strong { font-size: 1.4rem; }
+.admin-login__stats span { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+.admin-login__panel { display: flex; align-items: center; justify-content: center; padding: 32px 24px; }
 
 .admin-login__card {
   background: #111827;
   border: 1px solid rgba(255,255,255,0.08);
+  border-top: 3px solid var(--gold-primary);
   border-radius: var(--r-xl);
-  padding: 48px 40px;
+  padding: 40px;
   width: 100%;
   max-width: 460px;
   box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+}
+
+.admin-login__logo { height: 64px; width: auto; padding: 6px 8px; background: #fff; border-radius: var(--r-md); }
+
+.admin-login__back {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+}
+.admin-login__back:hover { color: var(--gold-light); }
+
+@media (max-width: 900px) {
+  .admin-login { grid-template-columns: 1fr; }
+  .admin-login__visual { display: none; }
 }
 
 .admin-login__brand {
@@ -29,8 +87,6 @@
   gap: 12px;
   margin-bottom: 32px;
 }
-
-.admin-login__icon { font-size: 32px; }
 
 .admin-login__brand-name {
   font-size: 18px;
@@ -82,17 +138,6 @@
   width: 100%;
   justify-content: center;
   padding: 14px !important;
-}
-
-.admin-login__hint {
-  font-size: 12px;
-  color: rgba(255,255,255,0.3);
-  text-align: center;
-  margin-top: 20px;
-}
-
-.admin-login__hint strong {
-  color: rgba(255,255,255,0.5);
 }
 
 /* ── Admin field (shared) ─────────────────────────────────── */
@@ -526,11 +571,11 @@
 
 /* ── Form page ─────────────────────────────────────────────── */
 
+.admin-form-page { flex: 1; min-width: 0; }
+
 .admin-form-topbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 200;
   background: white;
   border-bottom: 1px solid rgba(0,0,0,0.08);
@@ -574,7 +619,6 @@
   max-width: 1400px;
   margin: 0 auto;
   padding: 24px 32px 80px;
-  padding-top: calc(64px + 24px);
 }
 
 .admin-form-main {
@@ -1134,11 +1178,22 @@
   font-size: 13px;
 }
 
+@media (max-width: 1200px) {
+  .admin-form-layout { grid-template-columns: 1fr; }
+  .admin-form-sidebar { position: static; }
+}
+
 @media (max-width: 1024px) {
   .admin-form-layout { grid-template-columns: 1fr; }
   .admin-form-sidebar { position: static; }
-  .admin-sidebar { display: none; }
-  .admin-form-topbar { padding: 12px 16px; }
+  .admin-form-topbar { padding: 12px 16px; flex-wrap: wrap; }
+
+  /* The sidebar becomes a menu bar across the top, so every module stays reachable. */
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; height: auto; position: static; }
+  .admin-sidebar__brand, .admin-sidebar__user { display: none; }
+  .admin-sidebar__nav { flex-direction: row; flex-wrap: wrap; padding: 10px 12px; }
+  .admin-sidebar__nav-item { width: auto; flex-shrink: 0; white-space: nowrap; }
 }
 
 @media (max-width: 640px) {

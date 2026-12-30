@@ -109,6 +109,15 @@ exports.handler = async (event) => {
     }
   }
 
+  // POST /api/admin/change-password: on Netlify the password is an environment variable.
+  if (event.httpMethod === 'POST' && path === 'change-password') {
+    return {
+      statusCode: 400,
+      headers: HEADERS,
+      body: JSON.stringify({ detail: 'On this server, change ADMIN_PASSWORD in the Netlify environment variables, then redeploy.' }),
+    };
+  }
+
   // GET /api/admin/me
   if (event.httpMethod === 'GET' && path === 'me') {
     try {

@@ -3,6 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { newsAPI } from '../../api/client';
 import { Save, ArrowLeft, Upload, X, Image, LayoutTemplate, Eye } from 'lucide-react';
 import toast from 'react-hot-toast';
+import AdminSidebar from '../../components/admin/AdminSidebar';
 import './Admin.css';
 
 function fileToDataURL(file) {
@@ -108,6 +109,9 @@ export default function NewsForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // "Save Draft" and "Publish" carry their status on the button. "Save Article" uses the toggle.
+    const choice = e.nativeEvent.submitter?.dataset.publish;
+    const is_published = choice ? choice === 'true' : form.is_published;
     setSaving(true);
     try {
       // Convert any File objects to base64 data URLs before sending JSON
@@ -120,7 +124,7 @@ export default function NewsForm() {
         images = [...images, ...newImgs];
       }
 
-      const payload = { ...form, featured_image, images };
+      const payload = { ...form, is_published, featured_image, images };
 
       if (isEdit) {
         await newsAPI.update(id, payload);
@@ -139,6 +143,8 @@ export default function NewsForm() {
 
   return (
     <div className="admin-layout">
+      <AdminSidebar />
+      <div className="admin-form-page">
       {/* Simple top bar for the form */}
       <div className="admin-form-topbar">
         <Link to="/admin/dashboard" className="admin-form-back">
@@ -146,22 +152,10 @@ export default function NewsForm() {
         </Link>
         <h1 className="admin-form-title">{isEdit ? 'Edit Article' : 'New Article'}</h1>
         <div className="admin-form-topbar-actions">
-          <button
-            type="button"
-            className="btn btn-dark"
-            onClick={() => setForm(f => ({...f, is_published: false}))}
-          >
+          <button type="submit" form="news-form" data-publish="false" className="btn btn-dark" disabled={saving}>
             Save Draft
           </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            form="news-form"
-            onClick={() => {
-              setForm(f => ({...f, is_published: true}));
-              document.getElementById('news-form').requestSubmit();
-            }}
-          >
+          <button type="submit" form="news-form" data-publish="true" className="btn btn-primary" disabled={saving}>
             <Eye size={15} />
             {isEdit ? 'Update & Publish' : 'Publish'}
           </button>
@@ -364,6 +358,7 @@ export default function NewsForm() {
           </div>
         </aside>
       </form>
+      </div>
     </div>
   );
 }

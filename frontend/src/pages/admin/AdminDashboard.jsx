@@ -1,18 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { Link } from 'react-router-dom';
 import { newsAPI } from '../../api/client';
-import {
-  Plus, Edit2, Trash2, Eye, EyeOff, LogOut,
-  Newspaper, CheckCircle, Clock, LayoutDashboard, FolderOpen, Briefcase, Mail,
-} from 'lucide-react';
+import { Plus, Edit2, Trash2, Eye, EyeOff, Newspaper, CheckCircle, Clock } from 'lucide-react';
+import AdminSidebar from '../../components/admin/AdminSidebar';
 import './Admin.css';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 export default function AdminDashboard() {
-  const { admin, logout } = useAuth();
-  const navigate = useNavigate();
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,11 +18,6 @@ export default function AdminDashboard() {
   };
 
   useEffect(fetchArticles, []);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/admin/login');
-  };
 
   const handleToggle = async (id) => {
     await newsAPI.togglePublish(id);
@@ -45,45 +35,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-layout">
-      {/* Sidebar */}
-      <aside className="admin-sidebar">
-        <div className="admin-sidebar__brand">
-          <span>🌿</span>
-          <div>
-            <div className="admin-sidebar__brand-name">LPRES CMS</div>
-            <div className="admin-sidebar__brand-sub">Admin Portal</div>
-          </div>
-        </div>
-
-        <nav className="admin-sidebar__nav">
-          <div className="admin-sidebar__nav-item active">
-            <LayoutDashboard size={18} /> Dashboard
-          </div>
-          <Link to="/admin/gallery" className="admin-sidebar__nav-item">
-            <FolderOpen size={18} /> Gallery
-          </Link>
-          <Link to="/admin/projects" className="admin-sidebar__nav-item">
-            <Briefcase size={18} /> Projects
-          </Link>
-          <Link to="/admin/subscribers" className="admin-sidebar__nav-item">
-            <Mail size={18} /> Subscribers
-          </Link>
-          <Link to="/admin/news/new" className="admin-sidebar__nav-item">
-            <Plus size={18} /> New Article
-          </Link>
-        </nav>
-
-        <div className="admin-sidebar__user">
-          <div className="admin-sidebar__avatar">{admin?.username?.[0]?.toUpperCase()}</div>
-          <div>
-            <div className="admin-sidebar__uname">{admin?.username}</div>
-            <div className="admin-sidebar__uemail">{admin?.email}</div>
-          </div>
-          <button className="admin-sidebar__logout" onClick={handleLogout} title="Sign out">
-            <LogOut size={16} />
-          </button>
-        </div>
-      </aside>
+      <AdminSidebar />
 
       {/* Main */}
       <main className="admin-main">

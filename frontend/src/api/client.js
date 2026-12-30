@@ -43,6 +43,8 @@ export const adminAPI = {
     return api.post('/api/admin/login', form, { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   },
   me: () => api.get('/api/admin/me'),
+  changePassword: (current_password, new_password) =>
+    api.post('/api/admin/change-password', { current_password, new_password }),
 };
 
 const multipart = { headers: { 'Content-Type': 'multipart/form-data' } };
