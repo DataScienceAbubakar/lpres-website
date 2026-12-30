@@ -124,3 +124,18 @@
   .footer__main { grid-template-columns: 1fr; gap: 28px; padding-top: 40px; }
   .footer__bottom-inner { flex-direction: column; text-align: center; }
 }
+
+.footer__newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 32px;
+  align-items: center;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.footer__newsletter h4 { color: #fff; margin-bottom: 4px; }
+.footer__newsletter p { font-size: 14px; color: rgba(255,255,255,0.6); }
+@media (max-width: 760px) {
+  .footer__newsletter { grid-template-columns: 1fr; gap: 16px; }
+}

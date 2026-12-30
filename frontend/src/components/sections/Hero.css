@@ -3,6 +3,14 @@
    Dark savanna bg · serif headline · field coverage card
    ════════════════════════════════════════════════════════════ */
 
+/* Wraps Hero + PartnerStrip so the strip always lands flush at the
+   bottom of the first viewport on load, whatever its own height is. */
+.hero-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
 .hero {
   --ink: oklch(18% 0.03 250);
   --cream: oklch(97% 0.012 85);
@@ -14,7 +22,7 @@
 
   position: relative;
   width: 100%;
-  height: calc(100vh - 160px);
+  flex: 1 1 auto;
   min-height: 590px;
   display: flex;
   align-items: center;
@@ -22,55 +30,390 @@
 }
 
 /* ── Background ──────────────────────────────────────────── */
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.hero__bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 40%;
-  /* Very slight slowzoom */
-  animation: heroZoom 22s ease-in-out infinite alternate;
-}
-
-@keyframes heroZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
-}
+/* .hero__map is the full-bleed background now (see "Gallery viewer" below) */
 
 /* Dark green-olive overlay — matching LOVABLE tone */
 .hero__overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     115deg,
-    rgba(5, 18, 8, 0.88) 0%,
-    rgba(8, 22, 10, 0.72) 45%,
-    rgba(12, 30, 14, 0.6) 100%
+    rgba(5, 18, 8, 0.82) 0%,
+    rgba(8, 22, 10, 0.60) 45%,
+    rgba(12, 30, 14, 0.55) 100%
   );
+}
+
+/* ── Corridor Flow — decorative animated overlay ─────────────
+   Soft moving lines/particles over the gallery, echoing the
+   project's real mapped livestock corridors and the same flow
+   motif used on the Value Chains section. ─────────────────── */
+
+.hero__corridor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__corridor-line {
+  fill: none;
+  stroke: rgba(212, 176, 90, 0.28);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.hero__corridor-dot {
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 5px rgba(212, 176, 90, 0.85));
+}
+
+/* ── Floating stat chips ─────────────────────────────────────
+   Real, already-verified figures (see Programme Impact) drifting
+   gently over the gallery — decorative, so screen readers skip
+   this whole block (aria-hidden) in favour of the full section. */
+
+.hero__stat-float {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.hero__stat-chip {
+  display: flex;
+  padding: 10px 14px;
+  background: rgba(10, 20, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  animation: heroStatIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__stat-chip-float {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: heroStatFloat 4s ease-in-out infinite;
+}
+
+.hero__stat-chip-float svg { color: var(--gold-light); flex-shrink: 0; }
+
+.hero__stat-chip strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hero__stat-chip span {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+@keyframes heroStatIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes heroStatFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@media (max-width: 1024px) {
+  .hero__stat-float { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__corridor-dot { display: none; }
+  .hero__stat-chip { animation: none; opacity: 1; }
+  .hero__stat-chip-float { animation: none; }
+}
+
+/* ── Marketplace workflow slide (second "Happening Now" slide) ──
+   Farmers → L-PRES Marketplace (4-stage process) → Global Buyers.
+   Fills the same box a photo would in the carousel. ────────────── */
+
+.hero__market {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 68% 45%, rgba(196, 154, 62, 0.14) 0%, transparent 50%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.5px) 0 0 / 26px 26px,
+    linear-gradient(135deg, #0a1a0c 0%, #0d2010 100%);
+}
+
+.hero__market-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__market-line {
+  fill: none;
+  stroke: rgba(212, 176, 90, 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.hero__market-dot {
+  fill: var(--gold-light);
+  filter: drop-shadow(0 0 7px rgba(212, 176, 90, 0.95));
+}
+
+/* Farmer / Buyer — real people, not product icons */
+
+.hero__market-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 130px;
+  text-align: center;
+}
+
+.hero__market-avatar {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(196, 154, 62, 0.4), rgba(196, 154, 62, 0.14));
+  border: 1.5px solid rgba(212, 176, 90, 0.65);
+  color: var(--gold-light);
+  animation: heroAvatarGlow 2.6s ease-in-out infinite;
+}
+
+.hero__market-avatar--buyer {
+  background: linear-gradient(135deg, rgba(74, 222, 128, 0.34), rgba(74, 222, 128, 0.12));
+  border-color: rgba(134, 239, 172, 0.65);
+  color: #86efac;
+  animation: heroAvatarGlowBuyer 2.6s ease-in-out infinite;
+}
+
+@keyframes heroAvatarGlow {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(196, 154, 62, 0.10); }
+  50%      { box-shadow: 0 0 0 12px rgba(196, 154, 62, 0.20); }
+}
+
+@keyframes heroAvatarGlowBuyer {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.10); }
+  50%      { box-shadow: 0 0 0 12px rgba(74, 222, 128, 0.20); }
+}
+
+.hero__market-globe-badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 1.5px solid rgba(134, 239, 172, 0.55);
+  color: #86efac;
+}
+
+.hero__market-node span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.hero__market-node small {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.3;
+}
+
+/* The marketplace hub and its 4-stage process */
+
+.hero__market-hub {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  background: rgba(10, 20, 12, 0.72);
+  border: 1.5px solid rgba(212, 176, 90, 0.8);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: heroHubGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes heroHubGlow {
+  0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(196, 154, 62, 0.4), 0 0 20px rgba(196, 154, 62, 0.25); }
+  50%      { box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(196, 154, 62, 0), 0 0 32px rgba(196, 154, 62, 0.4); }
+}
+
+.hero__market-hub-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.hero__market-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero__market-step {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(196, 154, 62, 0.12);
+  animation: heroStepPulse 3.6s ease infinite;
+}
+
+@keyframes heroStepPulse {
+  0%, 15%, 100% {
+    background: rgba(196, 154, 62, 0.12);
+    box-shadow: none;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  5%, 10% {
+    background: rgba(196, 154, 62, 0.4);
+    box-shadow: 0 0 14px rgba(196, 154, 62, 0.6);
+    color: #fff;
+  }
+}
+
+.hero__market-steps-labels {
+  display: flex;
+  gap: 14px;
+}
+
+.hero__market-steps-labels span {
+  width: 26px;
+  flex-shrink: 0;
+  font-size: 7.5px;
+  line-height: 1.2;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 900px) {
+  .hero__market-steps-labels { display: none; }
+  .hero__market-node { width: 96px; }
+  .hero__market-node small { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__market .hero__market-dot { display: none; }
+  .hero__market-step { animation: none; }
+  .hero__market-hub, .hero__market-avatar, .hero__market-avatar--buyer { animation: none; }
+}
+
+/* ── Priority Value Chains slide (third "Happening Now" slide) ──
+   Same hub-and-spoke motion as the dedicated Value Chains section
+   (ValueChains.jsx/.css) — Herd → Beef, Milk, Sheep, Goats — same
+   colours and icons, just re-staged to fit the hero background. ── */
+
+.hero__vc {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 32% 50%, rgba(196, 154, 62, 0.14) 0%, transparent 48%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.045) 1px, transparent 1.5px) 0 0 / 26px 26px,
+    linear-gradient(135deg, #0a1a0c 0%, #0d2010 100%);
+}
+
+.hero__vc-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__vc-line {
+  fill: none;
+  stroke-width: 1.4;
+  opacity: 0.4;
+}
+
+.hero__vc-dot {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.hero__vc-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px 8px 10px;
+  background: var(--bg-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--vc) 45%, transparent);
+  border-radius: var(--r-full);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hero__vc-node svg { color: var(--vc); flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .hero__vc-node { padding: 6px 12px 6px 8px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__vc .hero__vc-dot { display: none; }
 }
 
 /* ── Main content grid ───────────────────────────────────── */
 
 .hero__content {
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
+  z-index: 2;
+  width: 100%;
   padding-top: calc(var(--navbar-height) + 20px);
   padding-bottom: 28px;
+  pointer-events: none;
+}
+
+.hero__content .hero__left {
+  pointer-events: auto;
 }
 
 /* ── Left: headline area ─────────────────────────────────── */
@@ -229,32 +572,24 @@
   border-color: rgba(255, 255, 255, 0.6);
 }
 
-/* ── Right: Field Coverage card ──────────────────────────── */
+/* ── Gallery chrome — floats over the full-bleed .hero__map ─ */
 
-.hero__right {
-  display: flex;
-  justify-content: flex-end;
-  padding-right: 0;
-  transform: translateX(32px);
-}
-
-.hero__coverage-card {
-  background: rgba(10, 20, 12, 0.75);
-  border-radius: 18px;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  padding: 14px;
-  width: 100%;
-  max-width: 560px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-}
-
-/* Card header */
+/* Label + live badge — top-right */
 .hero__coverage-header {
-  display: flex;
-  justify-content: space-between;
+  position: absolute;
+  top: calc(var(--navbar-height) + 24px);
+  right: 24px;
+  z-index: 5;
+  display: inline-flex;
   align-items: center;
-  margin-bottom: 8px;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(10, 20, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .hero__coverage-label {
@@ -282,16 +617,15 @@
   animation: goldPulse 2s ease infinite;
 }
 
-/* Map visualization area */
+/* Full-bleed gallery viewer — IS the hero background */
 .hero__map {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   width: 100%;
-  height: 350px;
+  height: 100%;
   background: rgba(5, 12, 7, 0.8);
-  border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .hero__map-video {
@@ -451,25 +785,20 @@
 /* ── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 1024px) {
-  /* Let height grow naturally so the stacked card isn't clipped */
   .hero {
-    height: auto;
-    min-height: 100svh;
-    overflow: visible;
+    min-height: 640px;
   }
 
   .hero__content {
-    grid-template-columns: 1fr;
-    gap: 36px;
     padding-top: calc(var(--navbar-height) + 48px);
     padding-bottom: 56px;
-    align-items: start;
   }
 
   /* Centre the text block */
   .hero__left {
     text-align: center;
     align-items: center;
+    margin: 0 auto;
   }
 
   .hero__badge {
@@ -487,16 +816,9 @@
     width: 100%;
   }
 
-  /* Reset the desktop translateX push; centre the card */
-  .hero__right {
-    justify-content: center;
-    transform: none;
-    width: 100%;
-  }
-
-  .hero__coverage-card {
-    max-width: 100%;
-    width: 100%;
+  .hero__coverage-header {
+    top: calc(var(--navbar-height) + 16px);
+    right: 16px;
   }
 }
 
@@ -529,8 +851,43 @@
     justify-content: center;
   }
 
-  .hero__map {
-    height: 200px;
+  .hero__coverage-header {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .hero__coverage-label {
+    display: none;
+  }
+
+  .hero__gallery-tabs {
+    bottom: 92px;
+    gap: 2px;
+    padding: 4px;
+    max-width: calc(100% - 32px);
+  }
+
+  .hero__gallery-tab {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .hero__gallery-tab span {
+    display: none;
+  }
+
+  .hero__gallery-link-btn {
+    bottom: 92px;
+    left: 16px;
+  }
+
+  .hero__fullscreen-btn {
+    bottom: 92px;
+    right: 16px;
+  }
+
+  .hero__carousel-btn {
+    display: none;
   }
 
   /* Darken overlay on small screens so white text stays readable */
@@ -604,10 +961,10 @@
   border-color: rgba(45, 122, 50, 0.65);
 }
 
-/* Coverage card — light */
-[data-theme="light"] .hero__coverage-card {
+/* Coverage header — light */
+[data-theme="light"] .hero__coverage-header {
   background: rgba(255, 255, 255, 0.90);
-  box-shadow: 0 24px 64px rgba(45, 122, 50, 0.14);
+  box-shadow: 0 8px 24px rgba(45, 122, 50, 0.14);
   border: 1px solid rgba(45, 122, 50, 0.15);
 }
 
@@ -683,20 +1040,31 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   Gallery tabs (replaces .hero__commodities)
+   Gallery tabs — floating pill bar, bottom-center over the image
    ════════════════════════════════════════════════════════════ */
 
 .hero__gallery-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
   gap: 6px;
+  padding: 6px;
+  background: rgba(10, 20, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-full);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .hero__gallery-tab {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 8px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -705,6 +1073,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -732,15 +1101,14 @@
   width: 100%;
   height: 100%;
   border: none;
-  border-radius: 12px;
 }
 
 /* View Full Gallery button — bottom-left */
 .hero__gallery-link-btn {
   position: absolute;
-  bottom: 10px;
-  left: 10px;
-  z-index: 20;
+  bottom: 100px;
+  left: 24px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -767,9 +1135,9 @@
 /* Fullscreen toggle */
 .hero__fullscreen-btn {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
-  z-index: 20;
+  bottom: 100px;
+  right: 24px;
+  z-index: 5;
   width: 30px;
   height: 30px;
   display: flex;
@@ -797,7 +1165,6 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 12px;
 }
 
 .hero__photo-slide {
@@ -812,11 +1179,6 @@
   display: block;
 }
 
-.hero__photo-placeholder {
-  width: 100%;
-  height: 100%;
-}
-
 /* Caption gradient at bottom */
 .hero__photo-caption {
   position: absolute;
@@ -828,6 +1190,26 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+}
+
+/* Map Gallery: the full title/description live in hero__left instead,
+   so this only needs to carry the small figure/position badge. */
+.hero__photo-caption--minimal {
+  padding: 16px 14px 10px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+}
+
+.hero__photo-caption--minimal .hero__map-figno {
+  margin-bottom: 0;
+}
+
+.hero__map-figno {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 3px;
 }
 
 .hero__photo-title {
@@ -893,8 +1275,12 @@
   border-color: rgba(196, 154, 62, 0.55);
 }
 
-.hero__carousel-prev { left: 10px; }
-.hero__carousel-next { right: 10px; }
+.hero__carousel-prev { left: 90px; }
+.hero__carousel-next { right: 24px; }
+
+@media (max-width: 900px) {
+  .hero__carousel-prev { left: 14px; }
+}
 
 /* ── Leaflet map ────────────────────────────────────────────── */
 
@@ -903,7 +1289,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -1014,7 +1399,7 @@
 .hero__ctas {
   animation: heroFadeUp 0.6s cubic-bezier(0.22,1,0.36,1) 0.52s both;
 }
-.hero__right {
+.hero__map {
   animation: heroFadeIn 0.7s ease 0.45s both;
 }
 .hero__social-float {
@@ -1023,7 +1408,183 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero__badge, .hero__title, .hero__subtitle,
-  .hero__ctas, .hero__right, .hero__social-float {
+  .hero__ctas, .hero__map, .hero__social-float {
+    animation: none;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   Documentary & Map Gallery — graphical popup window
+   ════════════════════════════════════════════════════════════ */
+
+.hero__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(5, 10, 6, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: heroModalFadeIn 0.22s ease both;
+}
+
+@keyframes heroModalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero__modal {
+  width: 100%;
+  max-width: 920px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  animation: heroModalScaleIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroModalScaleIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero__modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-dark);
+  background: var(--bg-card-hover);
+}
+
+.hero__modal-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.hero__modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dark);
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.hero__modal-close:hover {
+  background: rgba(196, 154, 62, 0.18);
+  border-color: var(--gold-border);
+  color: var(--gold-light);
+}
+
+.hero__modal-body {
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* Documentary */
+
+.hero__modal-video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Map Gallery */
+
+.hero__map-modal-imgwrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  margin-bottom: 16px;
+}
+
+.hero__map-modal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+
+.hero__map-modal-count {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+  background: rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* The base .hero__carousel-btn offsets are tuned for the full-bleed hero
+   background (clearing the caption strip, the social-float sidebar) —
+   inside this self-contained modal image box, re-center and hug the edges. */
+.hero__map-modal-imgwrap .hero__carousel-btn {
+  top: 50%;
+}
+.hero__map-modal-imgwrap .hero__carousel-prev { left: 10px; }
+.hero__map-modal-imgwrap .hero__carousel-next { right: 10px; }
+
+.hero__map-modal-caption .hero__map-figno {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+.hero__map-modal-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.hero__map-modal-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .hero__modal-backdrop { padding: 0; align-items: flex-end; }
+  .hero__modal {
+    max-width: 100%;
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__modal-backdrop, .hero__modal {
     animation: none;
   }
 }

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight, ExternalLink, ArrowRight } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
 import './PartnersPage.css';
 
 const PARTNERS = [
@@ -69,6 +70,11 @@ const PARTNERSHIP_MODEL = [
 ];
 
 export default function PartnersPage() {
+  useSeo({
+    title: 'Our Partners | LPRES Kwara State',
+    description: 'L-PRES is funded and supported by the World Bank Group, Kwara State Government, and the Federal Ministry of Livestock Development.',
+  });
+
   return (
     <div className="pp2">
 

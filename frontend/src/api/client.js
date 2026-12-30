@@ -66,3 +66,10 @@ export const projectsAPI = {
   togglePublish:(id)          => api.patch(`/api/projects/admin/${id}/publish`),
   delete:       (id)          => api.delete(`/api/projects/admin/${id}`),
 };
+
+export const newsletterAPI = {
+  subscribe:   (data)  => api.post('/api/newsletter/subscribe', data),
+  unsubscribe: (token) => api.post('/api/newsletter/unsubscribe', { token }),
+  adminList:   ()      => api.get('/api/newsletter/admin/subscribers'),
+  delete:      (id)    => api.delete(`/api/newsletter/admin/subscribers/${id}`),
+};

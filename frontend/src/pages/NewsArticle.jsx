@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import { newsAPI } from '../api/client';
+import { useSeo } from '../hooks/useSeo';
 import Template1 from '../components/news/Template1';
 import Template2 from '../components/news/Template2';
 import Template3 from '../components/news/Template3';
@@ -32,6 +33,11 @@ export default function NewsArticle() {
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [slug]);
+
+  useSeo({
+    title: article ? `${article.title} | LPRES Kwara State` : undefined,
+    description: article?.excerpt,
+  });
 
   if (loading) return <Skeleton />;
   if (notFound || !article) return <Navigate to="/news" replace />;

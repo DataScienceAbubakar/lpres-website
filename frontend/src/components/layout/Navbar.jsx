@@ -11,6 +11,7 @@ const NAV = [
     href: '/about',
     children: [
       { label: 'About L-PRES', href: '/about' },
+      { label: 'Project Facts & Financing', href: '/about#project-facts' },
       { label: "Coordinator's Message", href: '/#coordinators-message' },
       { label: 'Core Values', href: '/#values' },
       { label: 'Our Team', href: '/about#our-team' },
@@ -28,8 +29,15 @@ const NAV = [
   },
   { label: 'Impact', href: '/impact' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'News', href: '/news' },
-  { label: 'Contact', href: '/contact' },
+  {
+    label: 'News',
+    href: '/news',
+    children: [
+      { label: 'News & Events', href: '/news' },
+      { label: 'Newsletter', href: '/newsletter' },
+      { label: 'Subscribe', href: '/newsletter#subscribe' },
+    ],
+  },
 ];
 
 function DropdownMenu({ items, onClose }) {
@@ -143,6 +151,7 @@ export default function Navbar() {
             <Search size={15} />
             <kbd className="navbar__search-kbd">⌘K</kbd>
           </button>
+          <Link to="/contact#contact-form" className="navbar__contact-chip">Contact</Link>
           <Link to="/gdss" className="btn-gdss">GDSS Portal</Link>
         </div>
 
@@ -181,9 +190,17 @@ export default function Navbar() {
               </div>
             ))}
             <Link
+              to="/contact#contact-form"
+              className="navbar__contact-chip"
+              style={{ marginTop: 20, width: '100%', justifyContent: 'center', display: 'flex' }}
+              onClick={() => setOpen(false)}
+            >
+              Contact
+            </Link>
+            <Link
               to="/gdss"
               className="btn-gdss"
-              style={{ marginTop: 20, width: '100%', justifyContent: 'center', display: 'flex' }}
+              style={{ marginTop: 10, width: '100%', justifyContent: 'center', display: 'flex' }}
               onClick={() => setOpen(false)}
             >
               GDSS Portal

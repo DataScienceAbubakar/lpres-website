@@ -3,18 +3,18 @@ import { Users, MapPin, Syringe, Briefcase, GraduationCap, Package, Building2, D
 import './Statistics.css';
 
 const HERO_STATS = [
-  { icon: Users,       value: 84446,  suffix: '',  label: 'Direct Beneficiaries',     color: '#c49a3e' },
+  { icon: Users,       value: 124913,  suffix: '',  label: 'Direct Beneficiaries',     color: '#c49a3e' },
   { icon: MapPin,      value: 16,     suffix: '',  label: 'LGAs Covered',              color: '#2e5e35' },
-  { icon: Syringe,     value: 238718, suffix: '',  label: 'Animals Vaccinated',        color: '#0891b2' },
+  { icon: Syringe,     value: 248173, suffix: '',  label: 'Animals Vaccinated',        color: '#0891b2' },
   { icon: Briefcase,   value: 8951,   suffix: '',  label: 'Value Chain Actors Profiled',        color: '#7c3aed' },
-  { icon: GraduationCap, value: 2363, suffix: '',  label: 'Farmers Trained',           color: '#dc2626' },
+  { icon: GraduationCap, value: 2330, suffix: '',  label: 'Farmers Trained',           color: '#dc2626' },
 ];
 
 const GRID_STATS = [
   { icon: Package,    value: 2912,   suffix: '',   label: 'Farmers Supported',          sub: 'Productive assets & inputs',        color: '#c49a3e' },
-  { icon: Users,      value: 521,    suffix: '',   label: 'Govt. Personnel Trained',    sub: 'Livestock service delivery',         color: '#2e5e35' },
+  { icon: Users,      value: 595,    suffix: '',   label: 'Govt. Personnel Trained',    sub: 'Livestock service delivery',         color: '#2e5e35' },
   { icon: Droplets,   value: 67,     suffix: '',   label: 'Water Points',               sub: 'Constructed or rehabilitated',       color: '#0891b2' },
-  { icon: Building2,  value: 24,     suffix: '',   label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities',       color: '#7c3aed' },
+  { icon: Building2,  value: 284,     suffix: '',   label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities',       color: '#7c3aed' },
   { icon: TreePine,   value: 16,     suffix: '',   label: 'Local Govt. Areas',          sub: 'Kwara Central, North & South',       color: '#dc2626' },
   { icon: Handshake,  value: 100,    suffix: '+',  label: 'Stakeholder Engagements',   sub: 'Producers, communities & partners',  color: '#d97706' },
 ];

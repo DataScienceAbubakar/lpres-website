@@ -155,6 +155,123 @@
   line-height: 1.8;
 }
 
+/* Project Facts */
+.ap__facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.ap__fact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(196, 154, 62, 0.18);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+
+.ap__fact-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(196, 154, 62, 0.15);
+  color: var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap__fact-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.ap__fact-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.ap__facts-agencies {
+  max-width: 780px;
+  margin: 0 auto 32px;
+  background: #fff;
+  border: 1px solid rgba(45, 122, 50, 0.12);
+  border-radius: 16px;
+  padding: 28px 32px;
+}
+
+.ap__facts-agencies h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.ap__facts-agencies ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap__facts-agencies li {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-dark-sec);
+  padding-left: 16px;
+  position: relative;
+}
+
+.ap__facts-agencies li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-primary);
+}
+
+.ap__facts-verify {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d7a32;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: var(--ease);
+}
+
+.ap__facts-verify:hover {
+  border-bottom-color: #2d7a32;
+}
+
+@media (max-width: 900px) {
+  .ap__facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .ap__facts-agencies { padding: 22px 20px; }
+}
+
+@media (max-width: 520px) {
+  .ap__facts-grid { grid-template-columns: 1fr; }
+}
+
 /* Strategic */
 .ap__strategic { text-align: center; max-width: 780px; margin: 0 auto; }
 

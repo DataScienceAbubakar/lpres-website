@@ -10,7 +10,7 @@ import toast from 'react-hot-toast';
 import './Admin.css';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
-const CATEGORIES = ['Training', 'Outreach', 'Demonstration', 'Field Work', 'Infrastructure', 'Events', 'Others'];
+const CATEGORIES = ['Hero', 'Training', 'Outreach', 'Demonstration', 'Field Work', 'Infrastructure', 'Events', 'Others'];
 
 function mediaUrl(url) {
   if (!url) return null;

@@ -40,7 +40,7 @@ const PROGRAMS = [
   {
     icon: BookOpen,
     title: 'Extension & Capacity Building',
-    desc: 'Training 3,800+ farmers and extension officers in best practices for animal husbandry, rangeland management, and agribusiness development.',
+    desc: 'Training 3,260 people, including 2,330 farmers, in best practices for animal husbandry, rangeland management, and agribusiness development.',
     tags: ['Training', 'Extension', 'Agribusiness'],
     color: '#a78bfa',
   },

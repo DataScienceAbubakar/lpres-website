@@ -14,6 +14,8 @@ import ResultsPage from './pages/ResultsPage';
 import PartnersPage from './pages/PartnersPage';
 import NewsPage from './pages/NewsPage';
 import NewsArticle from './pages/NewsArticle';
+import NewsletterPage from './pages/NewsletterPage';
+import UnsubscribePage from './pages/UnsubscribePage';
 import ContactPage from './pages/ContactPage';
 import GalleryPage from './pages/GalleryPage';
 import AdminLogin from './pages/admin/AdminLogin';
@@ -21,6 +23,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import NewsForm from './pages/admin/NewsForm';
 import GalleryManager from './pages/admin/GalleryManager';
 import ProjectsManager from './pages/admin/ProjectsManager';
+import SubscribersManager from './pages/admin/SubscribersManager';
 import SearchModal from './components/ui/SearchModal';
 import ChatBot from './components/ui/ChatBot';
 
@@ -106,6 +109,8 @@ export default function App() {
           <Route path="/partners"  element={<PublicLayout><PartnersPage /></PublicLayout>} />
           <Route path="/news"      element={<PublicLayout><NewsPage /></PublicLayout>} />
           <Route path="/news/:slug" element={<PublicLayout><NewsArticle /></PublicLayout>} />
+          <Route path="/newsletter" element={<PublicLayout><NewsletterPage /></PublicLayout>} />
+          <Route path="/newsletter/unsubscribe" element={<PublicLayout><UnsubscribePage /></PublicLayout>} />
           <Route path="/contact"   element={<PublicLayout><ContactPage /></PublicLayout>} />
           <Route path="/gallery"   element={<PublicLayout><GalleryPage /></PublicLayout>} />
           <Route path="/home-light" element={<HomeLight />} />
@@ -118,6 +123,7 @@ export default function App() {
           <Route path="/admin/news/:id/edit" element={<AdminRoute><NewsForm /></AdminRoute>} />
           <Route path="/admin/gallery"   element={<AdminRoute><GalleryManager /></AdminRoute>} />
           <Route path="/admin/projects"  element={<AdminRoute><ProjectsManager /></AdminRoute>} />
+          <Route path="/admin/subscribers" element={<AdminRoute><SubscribersManager /></AdminRoute>} />
           <Route path="/admin"             element={<Navigate to="/admin/dashboard" replace />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,5 +1,18 @@
 const ITEMS = [
   {
+    id: 7,
+    title: "Kwara State Livestock Landscape",
+    description: "Expansive grazing lands across Kwara State where L-PRES interventions are transforming livestock productivity.",
+    file_url: "/hero-bg.jpg",
+    thumbnail_url: "/hero-bg.jpg",
+    media_type: "photo",
+    category: "Hero",
+    is_published: true,
+    sort_order: 0,
+    created_at: "2026-06-01T08:00:00",
+    updated_at: null,
+  },
+  {
     id: 1,
     title: "L-PRES Field Survey, Kwara North",
     description: "Field teams conducting livestock health assessment across the northern corridor communities in Baruten LGA.",
@@ -79,13 +92,6 @@ const ITEMS = [
   },
 ];
 
-const CATEGORIES = [
-  { name: "Field Work", count: 2 },
-  { name: "Outreach", count: 2 },
-  { name: "Training", count: 1 },
-  { name: "Demonstration", count: 1 },
-];
-
 exports.handler = async (event) => {
   const headers = {
     "Content-Type": "application/json",
@@ -95,7 +101,13 @@ exports.handler = async (event) => {
   const path = event.path.replace(/^\/api\/gallery\/?/, "");
 
   if (path === "categories") {
-    return { statusCode: 200, headers, body: JSON.stringify(CATEGORIES) };
+    const counts = {};
+    for (const item of ITEMS) {
+      if (!item.is_published) continue;
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    }
+    const categories = Object.entries(counts).map(([name, count]) => ({ category: name, count }));
+    return { statusCode: 200, headers, body: JSON.stringify(categories) };
   }
 
   const params = event.queryStringParameters || {};

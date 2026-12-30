@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, ChevronRight, MessageSquare, Globe, Users } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
 import './ContactPage.css';
 
 const INFO_ITEMS = [
@@ -37,6 +38,11 @@ const QUICK_LINKS = [
 ];
 
 export default function ContactPage() {
+  useSeo({
+    title: 'Contact Us | LPRES Kwara State',
+    description: 'Get in touch with the Kwara State L-PRES State Coordination Office — address, phone, and email for enquiries and partnership requests.',
+  });
+
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
 
@@ -117,7 +123,7 @@ export default function ContactPage() {
           </aside>
 
           {/* Right — Form */}
-          <div className="cp__form-wrap">
+          <div className="cp__form-wrap" id="contact-form">
             <div className="cp__form-header">
               <span className="section-label dark">Send a Message</span>
               <h2 className="cp__form-title">Partner With Us</h2>

@@ -1,9 +1,26 @@
 import { Link } from 'react-router-dom';
-import { Target, Eye, Compass, Leaf, ChevronRight } from 'lucide-react';
+import { Target, Eye, Compass, Leaf, ChevronRight, ExternalLink, Landmark, Calendar, Banknote, Building2, ShieldCheck } from 'lucide-react';
 import OurTeam from '../components/sections/OurTeam';
+import { useSeo } from '../hooks/useSeo';
 import './AboutPage.css';
 
+const PROJECT_FACTS = [
+  { icon: Landmark,   label: 'World Bank Project ID',   value: 'P160865' },
+  { icon: Banknote,   label: 'Financing',                value: 'IDA Credit No. 70570-NG' },
+  { icon: Banknote,   label: 'Total Project Financing',  value: 'US$500 million' },
+  { icon: Calendar,   label: 'Board Approval Date',      value: '18 March 2022' },
+  { icon: Calendar,   label: 'Effectiveness Date',       value: '18 December 2022' },
+  { icon: Calendar,   label: 'Closing Date',              value: '31 March 2028' },
+  { icon: ShieldCheck, label: 'Project Duration',         value: '6 years' },
+  { icon: Building2,  label: 'Borrower',                  value: 'Federal Republic of Nigeria' },
+];
+
 export default function AboutPage() {
+  useSeo({
+    title: 'About the Project | LPRES Kwara State',
+    description: "Learn about the L-PRES project's background, mission, vision, and the Kwara State Coordinator's message.",
+  });
+
   return (
     <div className="ap">
 
@@ -94,6 +111,52 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Transparency & Financing */}
+      <section className="ap__section ap__section--light" id="project-facts">
+        <div className="container">
+          <div className="text-center" style={{ marginBottom: 40 }}>
+            <span className="section-label dark">Transparency &amp; Financing</span>
+            <h2 className="ap__section-title ap__section-title--center">Project Facts at a Glance</h2>
+            <p className="section-subtitle mx-auto text-center">
+              Kwara L-PRES is implemented under a national, World Bank-financed programme.
+              These figures are published so donors, researchers, and the public can verify
+              the project independently.
+            </p>
+          </div>
+
+          <div className="ap__facts-grid">
+            {PROJECT_FACTS.map((f) => (
+              <div key={f.label} className="ap__fact-card">
+                <div className="ap__fact-icon"><f.icon size={17} /></div>
+                <div>
+                  <div className="ap__fact-label">{f.label}</div>
+                  <div className="ap__fact-value">{f.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="ap__facts-agencies">
+            <h3>Implementing Agencies</h3>
+            <ul>
+              <li><strong>Federal Ministry of Livestock Development</strong> — national policy direction and oversight, through the National Coordination Office.</li>
+              <li><strong>Kwara State Government</strong> — state-level implementation, through the State Project Management Unit.</li>
+              <li><strong>World Bank</strong> — financing and implementation supervision, through the International Development Association (IDA).</li>
+            </ul>
+          </div>
+
+          <a
+            href="https://projects.worldbank.org/en/projects-operations/project-detail/P160865"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ap__facts-verify"
+          >
+            Verify this project on the World Bank's official project database
+            <ExternalLink size={14} />
+          </a>
         </div>
       </section>
 

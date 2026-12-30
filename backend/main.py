@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database import engine
 import models
-from routers import admin, news, gallery, projects
+from routers import admin, news, gallery, projects, newsletter
 from auth import get_password_hash
 from database import SessionLocal
 
@@ -44,6 +44,7 @@ app.include_router(admin.router)
 app.include_router(news.router)
 app.include_router(gallery.router)
 app.include_router(projects.router)
+app.include_router(newsletter.router)
 
 
 def seed_default_admin():
@@ -105,6 +106,7 @@ def seed_sample_data():
                 is_published=True, sort_order=5),
         ]
         sample_gallery = [
+            models.GalleryItem(title="Kwara State Livestock Landscape", file_url="/hero-bg.jpg", thumbnail_url="/hero-bg.jpg", media_type="photo", category="Hero", is_published=True, sort_order=0, description="Expansive grazing lands across Kwara State where L-PRES interventions are transforming livestock productivity."),
             models.GalleryItem(title="L-PRES Field Survey — Kwara North", file_url="/api/projects/uploads/seed_hero.jpg", thumbnail_url="/api/projects/uploads/seed_hero.jpg", media_type="photo", category="Field Work", is_published=True, sort_order=1, description="Field teams conducting livestock health assessment across the northern corridor communities in Baruten LGA."),
             models.GalleryItem(title="State Project Coordination Meeting", file_url="/api/projects/uploads/seed_spc.png", thumbnail_url="/api/projects/uploads/seed_spc.png", media_type="photo", category="Outreach", is_published=True, sort_order=2, description="Senior L-PRES officials and LGA coordinators reviewing Q2 implementation targets at the State Project Office."),
             models.GalleryItem(title="Kwara State Livestock Map Infographic", file_url="/api/projects/uploads/seed_video.mp4", thumbnail_url="/api/projects/uploads/seed_spc.png", media_type="video", category="Field Work", is_published=True, sort_order=4, description="L-PRES project area coverage and key infrastructure sites mapped across all 16 LGAs of Kwara State."),

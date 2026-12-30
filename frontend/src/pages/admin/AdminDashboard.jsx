@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { newsAPI } from '../../api/client';
 import {
   Plus, Edit2, Trash2, Eye, EyeOff, LogOut,
-  Newspaper, CheckCircle, Clock, LayoutDashboard, FolderOpen, Briefcase,
+  Newspaper, CheckCircle, Clock, LayoutDashboard, FolderOpen, Briefcase, Mail,
 } from 'lucide-react';
 import './Admin.css';
 
@@ -64,6 +64,9 @@ export default function AdminDashboard() {
           </Link>
           <Link to="/admin/projects" className="admin-sidebar__nav-item">
             <Briefcase size={18} /> Projects
+          </Link>
+          <Link to="/admin/subscribers" className="admin-sidebar__nav-item">
+            <Mail size={18} /> Subscribers
           </Link>
           <Link to="/admin/news/new" className="admin-sidebar__nav-item">
             <Plus size={18} /> New Article

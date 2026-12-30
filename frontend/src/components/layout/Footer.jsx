@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import SubscribeForm from '../ui/SubscribeForm';
 import './Footer.css';
 
 export default function Footer() {
@@ -34,6 +35,7 @@ export default function Footer() {
             <li><Link to="/impact">Impact</Link></li>
             <li><Link to="/partners">Partners</Link></li>
             <li><Link to="/news">News &amp; Events</Link></li>
+            <li><Link to="/newsletter">Newsletter</Link></li>
             <li><Link to="/contact">Contact Us</Link></li>
           </ul>
         </div>
@@ -62,6 +64,14 @@ export default function Footer() {
             <li><Link to="/admin/login" style={{ opacity: 0.5 }}>Admin Portal</Link></li>
           </ul>
         </div>
+      </div>
+
+      <div className="container footer__newsletter">
+        <div>
+          <h4>Subscribe to our newsletter</h4>
+          <p>Project updates and new editions by email.</p>
+        </div>
+        <SubscribeForm compact />
       </div>
 
       <div className="footer__bottom">
