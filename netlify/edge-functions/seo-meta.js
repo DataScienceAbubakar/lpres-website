@@ -20,7 +20,7 @@ const IMPACT_STATS = [
   { name: 'Farmers Trained', value: 2330 },
   { name: 'Farmers Supported', value: 2912 },
   { name: 'Water Points Constructed or Rehabilitated', value: 67 },
-  { name: 'Infrastructure Projects Completed', value: 284 },
+  { name: 'Infrastructure Projects Completed', value: 258 },
   { name: 'Government Personnel Trained', value: 595 },
 ];
 

@@ -11,7 +11,7 @@ const STATS = [
   { icon: GraduationCap, value: 2330, suffix: '',  label: 'Farmers Trained',            sub: 'In modern husbandry, agribusiness & animal health practices',         color: '#1a56a0' },
   { icon: Package,     value: 2912,   suffix: '',  label: 'Farmers Supported',          sub: 'With productive assets, inputs & starter packages',                   color: '#d97706' },
   { icon: Droplets,    value: 67,     suffix: '',  label: 'Water Points',               sub: 'Constructed or rehabilitated, easing farmer-herder conflict',         color: '#0891b2' },
-  { icon: Building2,   value: 284,     suffix: '',  label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities, from feedlots to diagnostic centres',   color: '#6366f1' },
+  { icon: Building2,   value: 258,     suffix: '',  label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities, from feedlots to diagnostic centres',   color: '#6366f1' },
   { icon: UserCog,     value: 595,    suffix: '',  label: 'Govt. Personnel Trained',    sub: 'Extension officers & vets equipped for livestock service delivery',   color: '#ec4899' },
 ];
 

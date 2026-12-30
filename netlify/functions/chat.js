@@ -15,7 +15,7 @@ All 16 LGAs across three clusters:
 - 8,951 value chain actors profiled
 - 2,330 farmers trained
 - 67 water points constructed or rehabilitated
-- 284 infrastructure projects (31 of them climate-smart)
+- 258 infrastructure projects (31 of them climate-smart)
 - 595 government personnel trained
 - 2,912 farmers supported with productive assets and inputs
 - 100+ stakeholder engagements across all LGAs

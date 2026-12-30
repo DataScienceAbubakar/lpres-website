@@ -15,7 +15,7 @@ export const NEWSLETTERS = [
       'Progress since inception across productivity, resilience and commercialisation, with voices from livestock farmers, a look at animal health and innovation, and what comes next.',
     highlights: [
       { value: '~500,000', label: 'Estimated beneficiaries reached' },
-      { value: '284', label: 'Infrastructure projects' },
+      { value: '258', label: 'Infrastructure projects' },
       { value: '248,173', label: 'Animals vaccinated' },
       { value: '31', label: 'Climate-smart infrastructure' },
     ],
