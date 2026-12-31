@@ -4,7 +4,7 @@ import { ArrowRight, Calendar, User, Tag } from 'lucide-react';
 import { newsAPI } from '../../api/client';
 import './NewsSection.css';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 const FALLBACK = [
   {

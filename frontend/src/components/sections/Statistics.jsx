@@ -14,7 +14,7 @@ const GRID_STATS = [
   { icon: Package,    value: 2912,   suffix: '',   label: 'Farmers Supported',          sub: 'Productive assets & inputs',        color: '#c49a3e' },
   { icon: Users,      value: 595,    suffix: '',   label: 'Govt. Personnel Trained',    sub: 'Livestock service delivery',         color: '#2e5e35' },
   { icon: Droplets,   value: 67,     suffix: '',   label: 'Water Points',               sub: 'Constructed or rehabilitated',       color: '#0891b2' },
-  { icon: Building2,  value: 258,     suffix: '',   label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities',       color: '#7c3aed' },
+  { icon: Building2,  value: 284,     suffix: '',   label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities',       color: '#7c3aed' },
   { icon: TreePine,   value: 16,     suffix: '',   label: 'Local Govt. Areas',          sub: 'Kwara Central, North & South',       color: '#dc2626' },
   { icon: Handshake,  value: 100,    suffix: '+',  label: 'Stakeholder Engagements',   sub: 'Producers, communities & partners',  color: '#d97706' },
 ];
