@@ -10,13 +10,13 @@ All 16 LGAs across three clusters:
 - Kwara South: Offa, Oyun, Ifelodun, Irepodun, Isin, Oke-Ero
 
 ## Key Statistics (as at May 2026)
-- 84,446 direct beneficiaries
-- 238,718 animals vaccinated
+- 124,913 direct beneficiaries (about 500,000 total reach including an estimated 375,000 indirect), as at November 2026
+- 248,173 animals vaccinated
 - 8,951 value chain actors profiled
-- 2,363 farmers trained
+- 2,330 farmers trained
 - 67 water points constructed or rehabilitated
-- 24 climate-resilient infrastructure projects
-- 521 government personnel trained
+- 258 infrastructure projects (31 of them climate-smart)
+- 595 government personnel trained
 - 2,912 farmers supported with productive assets and inputs
 - 100+ stakeholder engagements across all LGAs
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Menu, Search, Bell, RefreshCw, ShieldCheck, CheckCircle2 } from "lucide-react";
-import AdminSidebar, { NAV_ITEMS } from "./AdminSidebar";
+import MarketplaceAdminSidebar, { NAV_ITEMS } from "./MarketplaceAdminSidebar";
 
 export default function AdminLayout({
   activeTab = "dashboard",
@@ -20,7 +20,7 @@ export default function AdminLayout({
 
   return (
     <div className="min-h-screen bg-slate-50/60 font-sans text-slate-900 antialiased">
-      <AdminSidebar
+      <MarketplaceAdminSidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
         activeTab={activeTab}

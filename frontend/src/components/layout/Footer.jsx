@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
 import { isMarketplaceMode, MAIN_WEBSITE_URL, GDSS_PORTAL_URL } from '../../utils/env';
+import SubscribeForm from '../ui/SubscribeForm';
 import './Footer.css';
 
 export default function Footer() {
@@ -31,7 +32,7 @@ export default function Footer() {
         <div className="footer__link-col">
           <h4>{isMarketplace ? 'Marketplace Portal' : 'Quick Links'}</h4>
           <ul>
-            <li><Link to="/">Marketplace Catalog</Link></li>
+            <li><Link to="/">{isMarketplace ? 'Marketplace Catalog' : 'Home'}</Link></li>
             <li><Link to="/about">About L-PRES</Link></li>
             {isMarketplace ? (
               <>
@@ -44,6 +45,7 @@ export default function Footer() {
                 <li><Link to="/impact">Impact</Link></li>
                 <li><Link to="/partners">Partners</Link></li>
                 <li><Link to="/news">News &amp; Events</Link></li>
+                <li><Link to="/newsletter">Newsletter</Link></li>
                 <li><Link to="/contact">Contact Us</Link></li>
               </>
             )}
@@ -72,6 +74,14 @@ export default function Footer() {
             <li><Link to="/admin/login" style={{ opacity: 0.5 }}>Admin Portal</Link></li>
           </ul>
         </div>
+      </div>
+
+      <div className="container footer__newsletter">
+        <div>
+          <h4>Subscribe to our newsletter</h4>
+          <p>Project updates and new editions by email.</p>
+        </div>
+        <SubscribeForm compact />
       </div>
 
       <div className="footer__bottom">

@@ -2,12 +2,18 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, User, ArrowRight, Search, Filter } from 'lucide-react';
 import { newsAPI } from '../api/client';
+import { useSeo } from '../hooks/useSeo';
 import './NewsPage.css';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 const CATEGORIES = ['All', 'News', 'Events', 'Research', 'Technology', 'Policy'];
 
 export default function NewsPage() {
+  useSeo({
+    title: 'News & Updates | LPRES Kwara State',
+    description: 'Latest news, events, and announcements from the Kwara State Livestock Productivity & Resilience Support Project.',
+  });
+
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');

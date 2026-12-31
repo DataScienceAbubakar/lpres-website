@@ -1,0 +1,22 @@
+.nl-subscribe {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #071a0c 0%, #0f2a16 60%, #0a0f0d 100%);
+}
+.nl-subscribe__inner { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center; }
+.nl-subscribe__inner--solo { grid-template-columns: 1fr; max-width: 760px; }
+.nl-subscribe__cover img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--r-md); box-shadow: var(--shadow-lg);
+  transition: var(--ease);
+}
+.nl-subscribe__cover:hover img { transform: translateY(-4px); }
+.nl-subscribe__title { font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: #fff; margin: 14px 0 10px; }
+.nl-subscribe__text { color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+.nl-subscribe__read {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 20px; color: var(--gold-light); font-weight: 600;
+}
+@media (max-width: 760px) {
+  .nl-subscribe__inner { grid-template-columns: 1fr; gap: 32px; }
+  .nl-subscribe__cover { max-width: 220px; margin: 0 auto; }
+}

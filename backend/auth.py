@@ -1,3 +1,4 @@
+import hashlib
 import os
 from datetime import datetime, timedelta
 from typing import Optional
@@ -37,6 +38,29 @@ def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
 
+MIN_PASSWORD_LENGTH = 10
+
+
+def password_problem(password: str) -> Optional[str]:
+    """Why a new password is not acceptable, or None if it is."""
+    if len(password) < MIN_PASSWORD_LENGTH:
+        return f"Use at least {MIN_PASSWORD_LENGTH} characters."
+    if len(password.encode()) > 72:  # bcrypt ignores anything beyond this
+        return "Use at most 72 characters."
+    if password == "lpres@admin2024":  # published in the repository
+        return "That password is public. Choose a different one."
+    return None
+
+
+def password_version(hashed_password: str) -> str:
+    """Changes with the password, so tokens issued before a change stop working."""
+    return hashlib.sha256(hashed_password.encode()).hexdigest()[:16]
+
+
+def token_for(admin) -> str:
+    return create_access_token({"sub": admin.username, "pv": password_version(admin.hashed_password)})
+
+
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     to_encode = data.copy()
     expire = datetime.utcnow() + (expires_delta or timedelta(hours=ACCESS_TOKEN_EXPIRE_HOURS))
@@ -59,7 +83,7 @@ def get_current_admin(token: str = Depends(oauth2_scheme), db: Session = Depends
         raise credentials_exception
 
     admin = db.query(models.Admin).filter(models.Admin.username == username).first()
-    if admin is None or not admin.is_active:
+    if admin is None or not admin.is_active or payload.get("pv") != password_version(admin.hashed_password):
         raise credentials_exception
     return admin
 

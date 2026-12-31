@@ -1,17 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../../context/AuthContext';
+import { Link } from 'react-router-dom';
 import { newsAPI, adminMarketplaceAPI } from '../../api/client';
 import {
-  Plus, Edit2, Trash2, Eye, EyeOff, LogOut,
-  Newspaper, CheckCircle, Clock, LayoutDashboard, FolderOpen, Briefcase,
-  ShieldCheck, Check, X, Award, UserCheck, ShieldAlert, FileText, Phone, Mail, MapPin, Building
+  Plus, Edit2, Trash2, Eye, EyeOff,
+  Newspaper, CheckCircle, Clock, LayoutDashboard, Briefcase,
+  ShieldCheck, Check, X, Award, UserCheck, Phone, Mail, MapPin, Building
 } from 'lucide-react';
+import AdminSidebar from '../../components/admin/AdminSidebar';
 import './Admin.css';
 
 export default function AdminDashboard() {
-  const { admin, logout } = useAuth();
-  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('articles'); // 'articles' | 'verifications' | 'requests'
 
   // Articles state
@@ -65,11 +63,6 @@ export default function AdminDashboard() {
     fetchVerifications();
     fetchTradeRequests();
   }, []);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/admin/login');
-  };
 
   const handleToggle = async (id) => {
     await newsAPI.togglePublish(id);
@@ -126,33 +119,26 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-layout">
-      {/* Sidebar */}
-      <aside className="admin-sidebar">
-        <div className="admin-sidebar__brand">
-          <span>🌿</span>
-          <div>
-            <div className="admin-sidebar__brand-name">LPRES CMS</div>
-            <div className="admin-sidebar__brand-sub">Admin Portal</div>
-          </div>
-        </div>
+      <AdminSidebar />
 
-        <nav className="admin-sidebar__nav">
-          <div
-            className={`admin-sidebar__nav-item ${activeTab === 'articles' ? 'active' : ''}`}
+      {/* Main */}
+      <main className="admin-main">
+        <div style={{ display: 'flex', gap: 10, marginBottom: 24, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className={`btn ${activeTab === 'articles' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setActiveTab('articles')}
-            style={{ cursor: 'pointer' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
-            <LayoutDashboard size={18} /> News & Articles
-          </div>
-
-          <div
-            className={`admin-sidebar__nav-item ${activeTab === 'requests' ? 'active' : ''}`}
+            <LayoutDashboard size={16} /> News &amp; Articles
+          </button>
+          <button
+            type="button"
+            className={`btn ${activeTab === 'requests' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setActiveTab('requests')}
-            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <Award size={18} /> Enterprise Trade Requests
-            </span>
+            <Award size={16} /> Enterprise Trade Requests
             {pendingTradeRequests.length > 0 && (
               <span style={{
                 background: '#059669',
@@ -165,16 +151,14 @@ export default function AdminDashboard() {
                 {pendingTradeRequests.length}
               </span>
             )}
-          </div>
-
-          <div
-            className={`admin-sidebar__nav-item ${activeTab === 'verifications' ? 'active' : ''}`}
+          </button>
+          <button
+            type="button"
+            className={`btn ${activeTab === 'verifications' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setActiveTab('verifications')}
-            style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
           >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-              <ShieldCheck size={18} /> Marketer Verifications
-            </span>
+            <ShieldCheck size={16} /> Marketer Verifications
             {pendingVerifications.length > 0 && (
               <span style={{
                 background: '#d97706',
@@ -187,33 +171,8 @@ export default function AdminDashboard() {
                 {pendingVerifications.length}
               </span>
             )}
-          </div>
-
-          <Link to="/admin/gallery" className="admin-sidebar__nav-item">
-            <FolderOpen size={18} /> Gallery
-          </Link>
-          <Link to="/admin/projects" className="admin-sidebar__nav-item">
-            <Briefcase size={18} /> Projects
-          </Link>
-          <Link to="/admin/news/new" className="admin-sidebar__nav-item">
-            <Plus size={18} /> New Article
-          </Link>
-        </nav>
-
-        <div className="admin-sidebar__user">
-          <div className="admin-sidebar__avatar">{admin?.username?.[0]?.toUpperCase()}</div>
-          <div>
-            <div className="admin-sidebar__uname">{admin?.username}</div>
-            <div className="admin-sidebar__uemail">{admin?.email}</div>
-          </div>
-          <button className="admin-sidebar__logout" onClick={handleLogout} title="Sign out">
-            <LogOut size={16} />
           </button>
         </div>
-      </aside>
-
-      {/* Main */}
-      <main className="admin-main">
         {activeTab === 'articles' ? (
           <>
             <div className="admin-main__header">

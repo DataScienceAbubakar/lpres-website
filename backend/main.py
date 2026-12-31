@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from database import engine
 import models
-from routers import admin, news, gallery, projects, marketplace, upload
+from routers import admin, news, gallery, projects, marketplace, upload, newsletter
 from auth import get_password_hash
 from database import SessionLocal
 
@@ -97,16 +97,16 @@ except Exception as db_init_err:
 
 def run_migrations():
     try:
-        from sqlalchemy import text
+        from sqlalchemy import inspect, text
         db = SessionLocal()
-        
+
         # Migrate marketplace_users table columns
         user_columns = [
             ("is_verified", "BOOLEAN DEFAULT FALSE"),
             ("verification_status", "VARCHAR(50) DEFAULT 'unverified'"),
             ("verification_details", "TEXT DEFAULT '{}'"),
         ]
-        
+
         for col_name, col_type in user_columns:
             try:
                 db.execute(text(f"ALTER TABLE marketplace_users ADD COLUMN {col_name} {col_type}"))
@@ -115,8 +115,10 @@ def run_migrations():
                 db.rollback()
 
         try:
-            db.execute(text("ALTER TABLE projects ADD COLUMN images TEXT DEFAULT '[]'"))
-            db.commit()
+            col_names = [col["name"] for col in inspect(engine).get_columns("projects")]
+            if "images" not in col_names:
+                db.execute(text("ALTER TABLE projects ADD COLUMN images JSON DEFAULT '[]'"))
+                db.commit()
         except Exception:
             db.rollback()
 
@@ -125,7 +127,7 @@ def run_migrations():
             db.commit()
         except Exception:
             db.rollback()
-            
+
         db.close()
     except Exception as e:
         print(f"[MIGRATION WARNING] {e}")
@@ -142,6 +144,7 @@ app.include_router(gallery.router)
 app.include_router(projects.router)
 app.include_router(marketplace.router)
 app.include_router(upload.router)
+app.include_router(newsletter.router)
 
 
 def seed_default_admin():
@@ -237,6 +240,7 @@ def seed_sample_data():
                 is_published=True, sort_order=5),
         ]
         sample_gallery = [
+            models.GalleryItem(title="Kwara State Livestock Landscape", file_url="/hero-bg.jpg", thumbnail_url="/hero-bg.jpg", media_type="photo", category="Hero", is_published=True, sort_order=0, description="Expansive grazing lands across Kwara State where L-PRES interventions are transforming livestock productivity."),
             models.GalleryItem(title="L-PRES Field Survey — Kwara North", file_url="/api/projects/uploads/seed_hero.jpg", thumbnail_url="/api/projects/uploads/seed_hero.jpg", media_type="photo", category="Field Work", is_published=True, sort_order=1, description="Field teams conducting livestock health assessment across the northern corridor communities in Baruten LGA."),
             models.GalleryItem(title="State Project Coordination Meeting", file_url="/api/projects/uploads/seed_spc.png", thumbnail_url="/api/projects/uploads/seed_spc.png", media_type="photo", category="Outreach", is_published=True, sort_order=2, description="Senior L-PRES officials and LGA coordinators reviewing Q2 implementation targets at the State Project Office."),
             models.GalleryItem(title="Kwara State Livestock Map Infographic", file_url="/api/projects/uploads/seed_video.mp4", thumbnail_url="/api/projects/uploads/seed_spc.png", media_type="video", category="Field Work", is_published=True, sort_order=4, description="L-PRES project area coverage and key infrastructure sites mapped across all 16 LGAs of Kwara State."),

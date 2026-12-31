@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Building2, TrendingUp, ShieldAlert, Settings, Beef, Milk, Rabbit, Droplets, ChevronRight, ArrowRight } from 'lucide-react';
 import OnTheGround from '../components/sections/OnTheGround';
+import { useSeo } from '../hooks/useSeo';
 import './ProgramsPage.css';
 
 const COMPONENTS = [
@@ -62,6 +63,11 @@ const CHAINS = [
 ];
 
 export default function ProgramsPage() {
+  useSeo({
+    title: 'Our Programmes | LPRES Kwara State',
+    description: 'Explore L-PRES programme components: livestock value chain enhancement, crisis prevention & conflict mitigation, dairy & aquaculture, and geospatial decision support across Kwara State.',
+  });
+
   return (
     <div className="pp">
 

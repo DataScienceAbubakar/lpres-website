@@ -2,83 +2,142 @@
   background: var(--bg-secondary);
 }
 
-.vc .section-label   { color: var(--gold-light); }
-.vc .section-title   { color: var(--text-primary); }
+.vc .section-label    { color: var(--gold-light); }
+.vc .section-title    { color: var(--text-primary); }
 .vc .section-subtitle { color: var(--text-secondary); }
 
-.vc__header { margin-bottom: 56px; }
+.vc__header { margin-bottom: 40px; }
 
-.vc__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+/* ── Layout: animation card + active-chain card side by side, 3:2 ── */
+
+.vc__layout {
+  display: block; /* stacked fallback below 861px — see breakpoint at bottom */
 }
 
-.vc__card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-dark);
-  border-radius: 18px;
-  padding: 28px 24px;
-  transition: all 0.25s ease;
+@media (min-width: 861px) {
+  .vc__layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .vc__diagram { margin-bottom: 0; }
+  .vc__panel   { margin-bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+}
+
+/* ── Diagram ──────────────────────────────────────────────────
+   A fixed 1000×400 coordinate space (see BOX in ValueChains.jsx)
+   scales with the container via the SVG viewBox; the HTML nodes
+   use percentage positions derived from the same box, so both
+   layers always line up. */
+
+.vc__diagram {
   position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 400;
+  margin-bottom: 8px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 9% 50%, rgba(196, 154, 62, 0.16) 0%, transparent 45%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1.5px) 0 0 / 28px 28px,
+    var(--bg-card);
+  border: 1px solid var(--border-dark);
   overflow: hidden;
 }
 
-.vc__card::before {
-  content: '';
+.vc__svg {
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--vc);
-  opacity: 0.7;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.vc__card:hover {
-  background: var(--bg-card-hover);
-  border-color: color-mix(in srgb, var(--vc) 30%, transparent);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.4);
-}
-
-.vc__card-top {
+.vc__node {
+  position: absolute;
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.vc__icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  background: var(--vb);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--vc);
-  flex-shrink: 0;
-}
-
-.vc__label {
-  font-size: 11px;
+  gap: 7px;
+  white-space: nowrap;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  border-radius: var(--r-full);
+  cursor: default;
+}
+
+.vc__node--hub {
+  padding: 12px 18px;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-light);
+  font-size: 13px;
+  box-shadow: 0 0 0 6px rgba(196, 154, 62, 0.08);
+}
+
+.vc__node--out {
+  padding: 9px 16px 9px 12px;
+  background: var(--bg-secondary);
+  border: 1.5px solid color-mix(in srgb, var(--vc) 45%, transparent);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: var(--ease);
+}
+
+.vc__node--out svg { color: var(--vc); }
+
+.vc__node--out:hover {
+  border-color: var(--vc);
+  background: var(--bg-card-hover);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.vc__node--active {
+  background: color-mix(in srgb, var(--vc) 16%, var(--bg-secondary));
+  border-color: var(--vc);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--vc) 14%, transparent);
+}
+
+/* ── Detail panel ─────────────────────────────────────────────── */
+
+.vc__panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-left: 3px solid var(--vc);
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin-bottom: 8px;
+  animation: vcPanelIn 0.3s ease both;
+}
+
+@keyframes vcPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.vc__panel-eyebrow {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--vc);
+  margin-bottom: 8px;
 }
 
-.vc__title {
-  font-size: 1.1rem;
+.vc__panel-title {
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
 }
 
-.vc__desc {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
+.vc__panel-desc {
+  font-size: 14.5px;
   line-height: 1.75;
-  margin-bottom: 20px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
 }
 
 .vc__tags {
@@ -88,14 +147,65 @@
 }
 
 .vc__tag {
-  padding: 4px 12px;
-  border-radius: 9999px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  background: var(--vb);
+  padding: 5px 12px;
+  border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--vc) 14%, transparent);
   color: var(--vc);
-  border: 1px solid color-mix(in srgb, var(--vc) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vc) 30%, transparent);
 }
 
-@media (max-width: 720px) { .vc__grid { grid-template-columns: 1fr; } }
+/* ── Mobile fallback: vertical list instead of the SVG diagram ── */
+
+.vc__mobile-list { display: none; }
+
+@media (max-width: 720px) {
+  .vc__diagram { display: none; }
+
+  .vc__mobile-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-dark);
+    overflow: hidden;
+  }
+
+  .vc__mobile-hub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--bg-card-hover);
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .vc__mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: none;
+    border-top: 1px solid var(--border-dark);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .vc__mobile-row svg { color: var(--vc); flex-shrink: 0; }
+
+  .vc__mobile-row--active {
+    background: color-mix(in srgb, var(--vc) 12%, var(--bg-card));
+    box-shadow: inset 3px 0 0 var(--vc);
+  }
+}
+
+@media (max-width: 480px) {
+  .vc__panel { padding: 20px 18px; }
+}

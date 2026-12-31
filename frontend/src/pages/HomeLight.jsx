@@ -34,11 +34,11 @@ function useCountUp(target, duration = 2000, started = false) {
 
 /* ── Data ── */
 const STATS = [
-  { value: 12400, suffix: '+', label: 'Direct Beneficiaries' },
+  { value: 124913, suffix: '', label: 'Direct Beneficiaries' },
   { value: 16,    suffix: '',  label: 'LGAs Covered' },
-  { value: 85000, suffix: '+', label: 'Animals Vaccinated' },
-  { value: 1240,  suffix: '',  label: 'Value Chain Actors Profiled' },
-  { value: 3800,  suffix: '+', label: 'Farmers Trained' },
+  { value: 248173, suffix: '', label: 'Animals Vaccinated' },
+  { value: 8951,  suffix: '',  label: 'Value Chain Actors Profiled' },
+  { value: 2330,  suffix: '', label: 'Farmers Trained' },
 ];
 
 const PROGRAMS = [
@@ -47,7 +47,7 @@ const PROGRAMS = [
   { icon: Droplets,      title: 'Dairy & Aquaculture',         desc: 'Establishing milk collection centres, cold chain networks, and aquaculture as a complementary protein value chain across Kwara.',          tags: ['Milk', 'Cold Chain', 'Aqua'],            color: '#0d9488', bg: '#f0fdfa' },
   { icon: AlertTriangle, title: 'Conflict Early Warning',      desc: 'A real-time monitoring system tracking farmer-herder tension hotspots and enabling swift mediation before conflicts escalate.',            tags: ['Early Warning', 'CIMS', 'Mediation'],    color: '#dc2626', bg: '#fef2f2' },
   { icon: Map,           title: 'Geospatial Decision Support', desc: 'The LPRES GDSS: GIS mapping, satellite imagery, and spatial analytics guiding livestock corridor and resource management.',              tags: ['GDSS', 'GIS', 'Remote Sensing'],         color: '#2e5e35', bg: '#f0fdf4' },
-  { icon: BookOpen,      title: 'Extension & Capacity',        desc: 'Training 3,800+ farmers and extension officers in animal husbandry, rangeland management, and agribusiness development.',                  tags: ['Training', 'Extension', 'Agribusiness'], color: '#7c3aed', bg: '#f5f3ff' },
+  { icon: BookOpen,      title: 'Extension & Capacity',        desc: 'Training 2,330 farmers and extension officers in animal husbandry, rangeland management, and agribusiness development.',                  tags: ['Training', 'Extension', 'Agribusiness'], color: '#7c3aed', bg: '#f5f3ff' },
 ];
 
 const OBJECTIVES = [
@@ -133,7 +133,7 @@ function HeroLight() {
             <div className="hl-hero__img-tint" />
 
             <div className="hl-hero__chip hl-hero__chip--top">
-              <span className="hl-hero__chip-num">12,400+</span>
+              <span className="hl-hero__chip-num">124,913</span>
               <span className="hl-hero__chip-lbl">Direct Beneficiaries</span>
             </div>
 
@@ -145,8 +145,8 @@ function HeroLight() {
 
           <div className="hl-hero__mini-stats">
             {[
-              ['85,000+', 'Animals Vaccinated'],
-              ['3,800+',  'Farmers Trained'],
+              ['248,173', 'Animals Vaccinated'],
+              ['2,330',  'Farmers Trained'],
               ['2020',    'Year Started'],
             ].map(([val, lbl]) => (
               <div key={lbl} className="hl-hero__mini-stat">

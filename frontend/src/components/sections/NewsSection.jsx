@@ -20,10 +20,10 @@ const FALLBACK = [
     event_date: '2024-10-22', published_by: 'Dr. Amina Suleiman', category: 'Events',
   },
   {
-    id: 3, slug: '#', title: '85,000 Animals Vaccinated in Q3 Disease Control Drive',
-    excerpt: 'L-PRES veterinary teams completed a landmark foot-and-mouth and PPR vaccination campaign covering 85,000 cattle, sheep, and goats across Kwara State.',
+    id: 3, slug: '#', title: '248,173 Animals Vaccinated Across Kwara State',
+    excerpt: 'L-PRES has supported the vaccination of 172,487 cattle, 27,776 sheep and goats and 47,910 poultry against diseases including anthrax, CBPP, foot-and-mouth and Newcastle disease.',
     featured_image: '/hero-bg.jpg',
-    event_date: '2024-09-30', published_by: 'Dr. Amina Suleiman', category: 'Animal Health',
+    event_date: '2026-11-30', published_by: 'L-PRES Comms Unit', category: 'Animal Health',
   },
 ];
 

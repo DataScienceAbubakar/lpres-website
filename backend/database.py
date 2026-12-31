@@ -6,7 +6,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-raw_db_url = os.getenv("DATABASE_URL", "sqlite:///./lpres_website.db")
+# SQLite for local development. In production set DATABASE_URL, for example
+# postgresql://user:password@localhost:5432/lpres_db
+raw_db_url = os.getenv("DATABASE_URL") or "sqlite:///./lpres_website.db"
 
 # Standardize postgres protocol for SQLAlchemy 2.0 and append SSL mode if missing
 if raw_db_url.startswith("postgres://"):
@@ -25,13 +27,13 @@ if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
         connect_args={"check_same_thread": False}
     )
 else:
+    # pre_ping replaces connections the database server has dropped.
     engine = create_engine(
         SQLALCHEMY_DATABASE_URL,
         pool_pre_ping=True,
         pool_size=10,
         max_overflow=20
     )
-
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 

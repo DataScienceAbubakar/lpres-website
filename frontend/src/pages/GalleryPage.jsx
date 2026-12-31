@@ -2,11 +2,12 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, X, ChevronLeft, ChevronRight as ChevRight, Play, Image, Video } from 'lucide-react';
 import { galleryAPI } from '../api/client';
+import { useSeo } from '../hooks/useSeo';
 import './GalleryPage.css';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
-const STATIC_CATEGORIES = ['Training', 'Outreach', 'Demonstration', 'Field Work', 'Infrastructure', 'Events', 'Others'];
+const STATIC_CATEGORIES = ['Hero', 'Training', 'Outreach', 'Demonstration', 'Field Work', 'Infrastructure', 'Events', 'Others'];
 
 function mediaUrl(url) {
   if (!url) return null;
@@ -15,6 +16,7 @@ function mediaUrl(url) {
 
 function CategoryBadge({ category }) {
   const colors = {
+    Hero:          '#a8822e',
     Training:      '#2e5e35',
     Outreach:      '#0891b2',
     Demonstration: '#7c3aed',
@@ -132,6 +134,11 @@ function Lightbox({ items, startIndex, onClose }) {
 }
 
 export default function GalleryPage() {
+  useSeo({
+    title: 'Photo & Video Gallery | LPRES Kwara State',
+    description: 'Browse photos and videos from L-PRES field activities, training sessions, and infrastructure projects across Kwara State.',
+  });
+
   const [items, setItems]               = useState([]);
   const [categories, setCategories]     = useState([]);
   const [activeCategory, setActiveCat]  = useState('All');

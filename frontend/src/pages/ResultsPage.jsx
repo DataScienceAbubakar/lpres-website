@@ -4,6 +4,7 @@ import {
   Users, MapPin, Syringe, Briefcase, GraduationCap, Package,
   Building2, Droplets, TreePine, Handshake, ChevronRight, ArrowRight
 } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
 import './ResultsPage.css';
 
 const ALL_STATS = [
@@ -15,7 +16,7 @@ const ALL_STATS = [
     category: 'Coverage',
   },
   {
-    icon: Users,      value: 84446,   suffix: '',  pct: 92,
+    icon: Users,      value: 124913,   suffix: '',  pct: 92,
     label: 'Direct Beneficiaries',
     detail: 'Individuals reached directly through project interventions including training, assets, and services.',
     color: '#c49a3e',
@@ -29,7 +30,7 @@ const ALL_STATS = [
     category: 'Beneficiaries',
   },
   {
-    icon: GraduationCap, value: 2363, suffix: '',  pct: 68,
+    icon: GraduationCap, value: 2330, suffix: '',  pct: 68,
     label: 'Farmers Trained',
     detail: 'Livestock farmers trained on improved production practices, animal health, and climate-smart techniques.',
     color: '#0891b2',
@@ -43,14 +44,14 @@ const ALL_STATS = [
     category: 'Capacity Building',
   },
   {
-    icon: Users,      value: 521,     suffix: '',  pct: 62,
+    icon: Users,      value: 595,     suffix: '',  pct: 62,
     label: 'Govt. Personnel Trained',
     detail: 'State and local government personnel trained to strengthen livestock sector service delivery capacity.',
     color: '#16a34a',
     category: 'Capacity Building',
   },
   {
-    icon: Syringe,    value: 238718,  suffix: '',  pct: 88,
+    icon: Syringe,    value: 248173,  suffix: '',  pct: 88,
     label: 'Animals Vaccinated',
     detail: 'Livestock animals vaccinated against priority diseases including FMD, PPR, CBPP, and Newcastle disease.',
     color: '#dc2626',
@@ -64,7 +65,7 @@ const ALL_STATS = [
     category: 'Infrastructure',
   },
   {
-    icon: Building2,  value: 24,      suffix: '',  pct: 78,
+    icon: Building2,  value: 258,      suffix: '',  pct: 78,
     label: 'Infrastructure Projects',
     detail: 'Climate-resilient livestock infrastructure projects completed across the state.',
     color: '#7c3aed',
@@ -129,6 +130,11 @@ function StatCard({ stat, started }) {
 }
 
 export default function ResultsPage() {
+  useSeo({
+    title: 'Programme Impact | LPRES Kwara State',
+    description: '124,913 direct beneficiaries, 248,173 animals vaccinated, and measurable outcomes across all 16 LGAs of Kwara State.',
+  });
+
   const ref = useRef(null);
   const [started, setStarted] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -173,9 +179,9 @@ export default function ResultsPage() {
       <div className="rp__summary-bar">
         <div className="container rp__summary-inner">
           {[
-            { val: '84,446', label: 'Beneficiaries' },
+            { val: '124,913', label: 'Beneficiaries' },
             { val: '16', label: 'LGAs' },
-            { val: '238,718', label: 'Vaccinated' },
+            { val: '248,173', label: 'Vaccinated' },
             { val: '10+', label: 'Key Indicators' },
           ].map(item => (
             <div key={item.label} className="rp__summary-item">
@@ -196,13 +202,13 @@ export default function ResultsPage() {
               <p>
                 The Kwara State L-PRES Project has made significant strides in transforming the
                 livestock sector since commencement. With interventions spanning all three senatorial
-                districts and all 16 Local Government Areas, the project has reached tens of thousands
+                districts and all 16 Local Government Areas, the project has reached over 124,000 direct
                 of beneficiaries including livestock producers, pastoralists, traders, and processors.
               </p>
               <p>
-                Key achievements include the vaccination of over 238,000 animals, the training of more
+                Key achievements include the vaccination of over 248,000 animals, the training of more
                 than 2,300 livestock farmers, the construction or rehabilitation of 67 water points,
-                and the completion of 24 climate-resilient infrastructure facilities, all contributing
+                and 258 infrastructure projects, all contributing
                 to improved productivity, reduced conflicts, and stronger value chains.
               </p>
               <Link to="/programs" className="btn btn-primary rp__narrative-btn">

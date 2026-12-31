@@ -12,6 +12,7 @@ const NAV = [
     href: '/about',
     children: [
       { label: 'About L-PRES', href: '/about' },
+      { label: 'Project Facts & Financing', href: '/about#project-facts' },
       { label: "Coordinator's Message", href: '/#coordinators-message' },
       { label: 'Core Values', href: '/#values' },
       { label: 'Our Team', href: '/about#our-team' },
@@ -29,7 +30,15 @@ const NAV = [
   },
   { label: 'Impact', href: '/impact' },
   { label: 'Gallery', href: '/gallery' },
-  { label: 'News', href: '/news' },
+  {
+    label: 'News',
+    href: '/news',
+    children: [
+      { label: 'News & Events', href: '/news' },
+      { label: 'Newsletter', href: '/newsletter' },
+      { label: 'Subscribe', href: '/newsletter#subscribe' },
+    ],
+  },
   { label: 'Contact', href: '/contact' },
 ];
 

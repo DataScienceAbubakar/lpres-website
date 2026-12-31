@@ -20,9 +20,9 @@ const SLIDES = [
   },
   {
     bg: '/uploads/8a690bf164b34435b37806ecd0ef55e1.jpg', pos: 'center 30%',
-    tag: 'Community Empowerment · 84,446 Beneficiaries',
+    tag: 'Community Empowerment · 124,913 Beneficiaries',
     l1: 'Seeds of', l2: 'Resilience.',
-    sub: '84,446 direct beneficiaries empowered through hands-on training, modern tools and veterinary technology across Kwara State.',
+    sub: '124,913 direct beneficiaries empowered through hands-on training, modern tools and veterinary technology across Kwara State.',
     cta: 'See Our Impact', href: '/impact',
   },
   {
@@ -35,19 +35,19 @@ const SLIDES = [
 ];
 
 const STATS = [
-  { icon: Users, val: 84446, label: 'Direct Beneficiaries', sfx: '+' },
-  { icon: MapPin, val: 16, label: 'LGAs Covered', sfx: '' },
-  { icon: Syringe, val: 238718, label: 'Animals Vaccinated', sfx: '+' },
-  { icon: GraduationCap, val: 2363, label: 'Farmers Trained', sfx: '+' },
-  { icon: Briefcase, val: 8951, label: 'Value Chain Actors Profiled', sfx: '+' },
+  { icon: Users,         val: 124913,  label: 'Direct Beneficiaries', sfx: '+' },
+  { icon: MapPin,        val: 16,     label: 'LGAs Covered',          sfx: '' },
+  { icon: Syringe,       val: 248173, label: 'Animals Vaccinated',    sfx: '+' },
+  { icon: GraduationCap, val: 2330,   label: 'Farmers Trained',       sfx: '+' },
+  { icon: Briefcase,     val: 8951,   label: 'Value Chain Actors Profiled',    sfx: '+' },
 ];
 
 const PILLARS = [
-  { n: '01', icon: Leaf, c: '#2e9e50', title: 'Value Chain Development', back: 'Strengthening livestock value chains from production to market for cattle, sheep, goats and poultry, boosting farm-gate income across Kwara State.' },
-  { n: '02', icon: Shield, c: '#c49a3e', title: 'Animal Health Services', back: 'Expanding veterinary infrastructure, vaccinating 238,718+ animals and training farmers in modern disease prevention and herd management.' },
-  { n: '03', icon: TrendingUp, c: '#0891b2', title: 'Pastoral Resource Mgmt', back: 'Sustainable grazing management, pasture rehabilitation, silage production and borehole water access for pastoral and agro-pastoral communities.' },
-  { n: '04', icon: Zap, c: '#7c3aed', title: 'Institutional Support', back: 'Capacity building for state agencies, farmer cooperatives and LGA livestock departments through targeted training and technical assistance.' },
-  { n: '05', icon: Globe, c: '#c49a3e', title: 'GDSS & Data Systems', back: 'Geographic Decision Support System delivering real-time spatial data for evidence-based governance of the livestock sector.' },
+  { n:'01', icon:Leaf,       c:'#2e9e50', title:'Value Chain Development',  back:'Strengthening livestock value chains from production to market for cattle, sheep, goats and poultry, boosting farm-gate income across Kwara State.' },
+  { n:'02', icon:Shield,     c:'#c49a3e', title:'Animal Health Services',    back:'Expanding veterinary infrastructure, vaccinating 248,173+ animals and training farmers in modern disease prevention and herd management.' },
+  { n:'03', icon:TrendingUp, c:'#0891b2', title:'Pastoral Resource Mgmt',   back:'Sustainable grazing management, pasture rehabilitation, silage production and borehole water access for pastoral and agro-pastoral communities.' },
+  { n:'04', icon:Zap,        c:'#7c3aed', title:'Institutional Support',    back:'Capacity building for state agencies, farmer cooperatives and LGA livestock departments through targeted training and technical assistance.' },
+  { n:'05', icon:Globe,      c:'#c49a3e', title:'GDSS & Data Systems',      back:'Geographic Decision Support System delivering real-time spatial data for evidence-based governance of the livestock sector.' },
 ];
 
 const TOPICS = [
@@ -220,10 +220,10 @@ export default function Home2() {
 
         {/* Floating glass badges */}
         <div className="h2__badge h2__badge--tl" data-d="0.7">
-          <Users size={13} /><span>84,446 Beneficiaries</span>
+          <Users size={13} /><span>124,913 Beneficiaries</span>
         </div>
         <div className="h2__badge h2__badge--tr" data-d="0.4">
-          <Syringe size={13} /><span>238,718 Vaccinated</span>
+          <Syringe size={13} /><span>248,173 Vaccinated</span>
         </div>
         <div className="h2__badge h2__badge--br" data-d="1.1">
           <MapPin size={13} /><span>16 LGAs Covered</span>

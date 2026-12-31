@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, MapPin, Syringe, Briefcase, GraduationCap, Package, Building2, Droplets, TreePine, Handshake, ArrowRight } from 'lucide-react';
+import { Users, MapPin, Syringe, Briefcase, GraduationCap, Package, Building2, Droplets, UserCog, ArrowRight } from 'lucide-react';
 import './ProgrammeImpact.css';
 
 const STATS = [
-  { icon: Package,     value: 2912,   suffix: '',  label: 'Farmers Supported',       sub: 'With productive assets & inputs',         color: '#c49a3e' },
-  { icon: Users,       value: 521,    suffix: '',  label: 'Govt. Personnel Trained',  sub: 'Livestock service delivery',               color: '#2e5e35' },
-  { icon: Droplets,    value: 67,     suffix: '',  label: 'Water Points',             sub: 'Constructed or rehabilitated',             color: '#0891b2' },
-  { icon: Building2,   value: 24,     suffix: '',  label: 'Infrastructure Projects',  sub: 'Climate-resilient facilities',             color: '#7c3aed' },
-  { icon: Briefcase,   value: 8951,   suffix: '',  label: 'Value Chain Actors Profiled',       sub: 'Across priority livestock chains',         color: '#dc2626' },
-  { icon: Handshake,   value: 100,    suffix: '+', label: 'Stakeholder Engagements',  sub: 'Producers, communities & partners',        color: '#d97706' },
+  { icon: Users,       value: 124913,  suffix: '',  label: 'Direct Beneficiaries',       sub: 'Smallholder farmers, herders & households reached across Kwara State', color: '#c49a3e' },
+  { icon: Syringe,     value: 248173, suffix: '',  label: 'Animals Vaccinated',         sub: 'Protected against foot-and-mouth disease & other major outbreaks',    color: '#dc2626' },
+  { icon: MapPin,      value: 16,     suffix: '',  label: 'LGAs Covered',               sub: 'Every Local Government Area in Kwara State, reached statewide',       color: '#2e5e35' },
+  { icon: Briefcase,   value: 8951,   suffix: '',  label: 'Value Chain Actors Profiled', sub: 'Registered across priority cattle, poultry & dairy chains',           color: '#7c3aed' },
+  { icon: GraduationCap, value: 2330, suffix: '',  label: 'Farmers Trained',            sub: 'In modern husbandry, agribusiness & animal health practices',         color: '#1a56a0' },
+  { icon: Package,     value: 2912,   suffix: '',  label: 'Farmers Supported',          sub: 'With productive assets, inputs & starter packages',                   color: '#d97706' },
+  { icon: Droplets,    value: 67,     suffix: '',  label: 'Water Points',               sub: 'Constructed or rehabilitated, easing farmer-herder conflict',         color: '#0891b2' },
+  { icon: Building2,   value: 258,     suffix: '',  label: 'Infrastructure Projects',    sub: 'Climate-resilient facilities, from feedlots to diagnostic centres',   color: '#6366f1' },
+  { icon: UserCog,     value: 595,    suffix: '',  label: 'Govt. Personnel Trained',    sub: 'Extension officers & vets equipped for livestock service delivery',   color: '#ec4899' },
 ];
 
 function useCountUp(target, duration = 2200, started = false) {

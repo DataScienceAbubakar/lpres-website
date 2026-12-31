@@ -1,8 +1,14 @@
 import { useState } from 'react';
-import { useNavigate, Navigate } from 'react-router-dom';
+import { useNavigate, Navigate, Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Eye, EyeOff, Lock, User, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Lock, User, AlertCircle, Users, Syringe, MapPin, ArrowLeft } from 'lucide-react';
 import './Admin.css';
+
+const STATS = [
+  { Icon: Users, value: '124,913', label: 'Direct beneficiaries' },
+  { Icon: Syringe, value: '248,173', label: 'Animals vaccinated' },
+  { Icon: MapPin, value: '16', label: 'LGAs covered' },
+];
 
 export default function AdminLogin() {
   const { isAuthenticated, login } = useAuth();
@@ -32,9 +38,27 @@ export default function AdminLogin() {
 
   return (
     <div className="admin-login">
+      <section className="admin-login__visual">
+        <div className="admin-login__visual-content">
+          <span className="admin-login__pill">Kwara State L-PRES Project</span>
+          <h2>Transforming livestock, one community at a time.</h2>
+          <p>Livestock Productivity and Resilience Support across all 16 LGAs of Kwara State.</p>
+          <ul className="admin-login__stats">
+            {STATS.map(({ Icon, value, label }) => (
+              <li key={label}>
+                <Icon size={20} />
+                <strong>{value}</strong>
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="admin-login__panel">
       <div className="admin-login__card">
         <div className="admin-login__brand">
-          <span className="admin-login__icon">🌿</span>
+          <img src="/lpres-logo.png" alt="L-PRES Kwara State" className="admin-login__logo" />
           <div>
             <div className="admin-login__brand-name">LPRES Admin</div>
             <div className="admin-login__brand-sub">Content Management System</div>
@@ -89,10 +113,9 @@ export default function AdminLogin() {
           </button>
         </form>
 
-        <p className="admin-login__hint">
-          Default credentials: <strong>admin</strong> / <strong>lpres@admin2024</strong>
-        </p>
+        <Link to="/" className="admin-login__back"><ArrowLeft size={14} /> Back to website</Link>
       </div>
+      </section>
     </div>
   );
 }

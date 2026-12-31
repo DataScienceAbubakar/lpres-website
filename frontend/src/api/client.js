@@ -44,6 +44,8 @@ export const adminAPI = {
     return api.post('/api/admin/login', form, { headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
   },
   me: () => api.get('/api/admin/me'),
+  changePassword: (current_password, new_password) =>
+    api.post('/api/admin/change-password', { current_password, new_password }),
 };
 
 export const adminMarketplaceAPI = {
@@ -73,4 +75,11 @@ export const projectsAPI = {
   update: (id, fd) => api.put(`/api/projects/admin/${id}`, fd, multipart),
   togglePublish: (id) => api.patch(`/api/projects/admin/${id}/publish`),
   delete: (id) => api.delete(`/api/projects/admin/${id}`),
+};
+
+export const newsletterAPI = {
+  subscribe:   (data)  => api.post('/api/newsletter/subscribe', data),
+  unsubscribe: (token) => api.post('/api/newsletter/unsubscribe', { token }),
+  adminList:   ()      => api.get('/api/newsletter/admin/subscribers'),
+  delete:      (id)    => api.delete(`/api/newsletter/admin/subscribers/${id}`),
 };
