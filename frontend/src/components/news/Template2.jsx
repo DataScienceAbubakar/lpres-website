@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox';
 import './Templates.css';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
 export default function Template2({ article }) {
   const [lbIndex, setLbIndex] = useState(null);

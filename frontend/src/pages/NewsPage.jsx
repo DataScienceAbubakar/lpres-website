@@ -5,7 +5,7 @@ import { newsAPI } from '../api/client';
 import { useSeo } from '../hooks/useSeo';
 import './NewsPage.css';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 const CATEGORIES = ['All', 'News', 'Events', 'Research', 'Technology', 'Policy'];
 
 export default function NewsPage() {

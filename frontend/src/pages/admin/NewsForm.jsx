@@ -62,7 +62,7 @@ export default function NewsForm() {
   const [existingGallery, setExistingGallery] = useState([]);
   const [saving, setSaving] = useState(false);
 
-  const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 
   useEffect(() => {
     if (!isEdit) return;

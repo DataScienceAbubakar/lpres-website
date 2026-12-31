@@ -65,7 +65,7 @@ const ALL_STATS = [
     category: 'Infrastructure',
   },
   {
-    icon: Building2,  value: 258,      suffix: '',  pct: 78,
+    icon: Building2,  value: 284,      suffix: '',  pct: 78,
     label: 'Infrastructure Projects',
     detail: 'Climate-resilient livestock infrastructure projects completed across the state.',
     color: '#7c3aed',
@@ -208,7 +208,7 @@ export default function ResultsPage() {
               <p>
                 Key achievements include the vaccination of over 248,000 animals, the training of more
                 than 2,300 livestock farmers, the construction or rehabilitation of 67 water points,
-                and 258 infrastructure projects, all contributing
+                and 284 infrastructure projects, all contributing
                 to improved productivity, reduced conflicts, and stronger value chains.
               </p>
               <Link to="/programs" className="btn btn-primary rp__narrative-btn">
